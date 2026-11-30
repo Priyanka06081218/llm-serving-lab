@@ -19,11 +19,13 @@ CLOCK_FILE="$LOG_DIR/session_start"
 PRICE_PER_HOUR="${PRICE_PER_HOUR:-0.59}"
 MAX_HOURS="${MAX_HOURS:-3}"
 
-# The two speculative-decoding settings used in this session.
-# static K=3, and Dynamic SD with the throwaway table from the smoke test.
+# The speculative-decoding settings the session scripts use: static K=1, static K=3,
+# and Dynamic SD with the throwaway table from the smoke test.
 # validate_gpu.sh uses them after sourcing this file.
 # shellcheck disable=SC2034
 SPEC_K3="{\"model\":\"$SPECULATOR\",\"num_speculative_tokens\":3,\"method\":\"eagle3\"}"
+# shellcheck disable=SC2034
+SPEC_K1="{\"model\":\"$SPECULATOR\",\"num_speculative_tokens\":1,\"method\":\"eagle3\"}"
 # shellcheck disable=SC2034
 SPEC_DYNAMIC="{\"model\":\"$SPECULATOR\",\"num_speculative_tokens\":3,\"method\":\"eagle3\",\"num_speculative_tokens_per_batch_size\":[[1,16,3],[17,64,1]]}"
 
