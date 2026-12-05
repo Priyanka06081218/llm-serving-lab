@@ -1,6 +1,6 @@
 # LLM Serving Lab
 
-**Status: In progress. Setup, a smoke test and a first validation session are done. The benchmark harness is next. No experiment results yet.**
+**Status: In progress. Setup, a smoke test, a first validation session and the V2 gate are done. The benchmark harness is next. No experiment results yet.**
 
 ## What am I trying to find out?
 
@@ -54,7 +54,7 @@ The goal isn't to prove that Dynamic SD is faster. It's to find out where it wor
 | [`scripts/setup.sh`](scripts/setup.sh) | Prepares a fresh GPU pod: installs vLLM 0.33.0 with its benchmark extra, downloads the dataset (checked by checksum) and both models, and records the machine and versions |
 | [`scripts/lib.sh`](scripts/lib.sh) | Shared shell helpers: start and stop the server, run one benchmark, keep a log of every command, and refuse new work after the session time limit |
 | [`scripts/validate_gpu.sh`](scripts/validate_gpu.sh) | The steps of the first GPU session, run one at a time |
-| [`scripts/v2_gate.sh`](scripts/v2_gate.sh) | The short check before the controlled benchmark: starts the four arms on Model Runner V2 and prints PASS, HOLD or FAIL for ten checks. Not run on a GPU yet |
+| [`scripts/v2_gate.sh`](scripts/v2_gate.sh) | The short check before the controlled benchmark: starts the four arms on Model Runner V2 and prints PASS, HOLD or FAIL for ten checks. Run on the A40 on 30 Nov 2026: all ten checks passed |
 | [`scripts/gate_report.py`](scripts/gate_report.py) | Reads the evidence the gate saved and prints those verdicts. Has CPU tests |
 | [`scripts/metrics_tool.py`](scripts/metrics_tool.py) | Reads the server's `/metrics` page: speculative-decoding counters, and the running and waiting request counts |
 | [`scripts/summarize_bench.py`](scripts/summarize_bench.py) | Turns benchmark result files into one table, and checks whether two runs gave the same text |
@@ -62,6 +62,7 @@ The goal isn't to prove that Dynamic SD is faster. It's to find out where it wor
 | [`scripts/check_prompt_lengths.py`](scripts/check_prompt_lengths.py) | Counts prompt tokens per category, on a laptop (F-004) |
 | [`tests/`](tests/) | Checks for the Python tools and the command log. They run on a laptop |
 | [`evidence/session1/`](evidence/session1/) | Raw files from the first GPU session, with checksums |
+| [`evidence/gate-v2/`](evidence/gate-v2/) | Raw files from the V2 gate run on the A40, with checksums and a README |
 | [`docs/`](docs/) | Smoke test notes, the prompt length output and the V2 gate checklist |
 
 ## Running a GPU session
@@ -77,7 +78,7 @@ cd llm-serving-lab
 bash scripts/setup.sh
 ```
 
-Setup took about 5 minutes in session 1. The next session starts with the V2 gate (`bash scripts/v2_gate.sh`, described in `docs/v2-gate-checklist.md`). Run the steps one at a time, and read each result before the next one. Run `bash scripts/validate_gpu.sh` with no step name to see the list. Every command a step runs is saved in `/workspace/logs/commands.log`, and the scripts refuse to start new work 3 hours after setup began. Every server starts with prefix caching off, a 2048-token budget and Model Runner V2, so all arms are treated the same. Session 1 ran with caching on and Model Runner V1. `LAB_PREFIX_CACHING=on` and `LAB_RUNNER=v1` bring that back. V2 has not been run on the A40 yet.
+Setup took about 5 minutes in session 1. The V2 gate (`bash scripts/v2_gate.sh`, described in `docs/v2-gate-checklist.md`) passed on the A40 on 30 Nov 2026. Its raw files are in `evidence/gate-v2/`. Run the steps one at a time, and read each result before the next one. Run `bash scripts/validate_gpu.sh` with no step name to see the list. Every command a step runs is saved in `/workspace/logs/commands.log`, and the scripts refuse to start new work 3 hours after setup began. Every server starts with prefix caching off, a 2048-token budget and Model Runner V2, so all arms are treated the same. Session 1 ran with caching on and Model Runner V1. `LAB_PREFIX_CACHING=on` and `LAB_RUNNER=v1` bring that back. Model Runner V2 has now run all four arms on the A40 in the gate.
 
 Before stopping the pod, stop the server and pack the results:
 

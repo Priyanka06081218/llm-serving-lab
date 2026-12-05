@@ -1,10 +1,10 @@
 # A40 gate: can Model Runner V2 run all four arms?
 
-Design approved 29 Nov 2026, with the thresholds below accepted. The script is written and tested on a laptop. It has not been run on the A40.
+Design approved 29 Nov 2026, with the thresholds below accepted. The script was written and tested on a laptop, then run on the A40 on 30 Nov 2026. The checks and thresholds below are the plan as agreed before that run. After the run we only changed tenses and added pointers to the result. The result is in the last section, "Result of the run on 30 Nov 2026".
 
 This is a short check before the controlled benchmark. It decides one thing: can vLLM 0.33.0 run the no-speculation, static K=1, static K=3 and Dynamic SD arms on Model Runner V2 on the A40, with the settings we chose (prefix caching off, 2048-token budget)? It does not measure speed in any way we would report.
 
-The log patterns below come from the vLLM 0.33.0 source and from the session 1 logs. They were not checked against a real V2 log, because none exists yet. If a V2 log prints something different, the pattern in `scripts/gate_report.py` changes. That is a finding, not a failure of V2.
+The log patterns below come from the vLLM 0.33.0 source and from the session 1 logs. They had not been checked against a real V2 log, because none existed yet. If a V2 log prints something different, the pattern in `scripts/gate_report.py` changes. That is a finding, not a failure of V2. On 30 Nov 2026 the report found what it looks for in the real V2 logs of all four arms (see the result section).
 
 ## How to run it
 
@@ -118,7 +118,7 @@ Only runs made in this gate, under the same configuration, are compared: the no-
 - It does not stop a benchmark early when the startup checks already fail. That costs about a minute of pod time and keeps the code simple.
 
 ## Cost and time
-This is an estimate from session 1 numbers. V2 has not been timed.
+This is an estimate from session 1 numbers. V2 had not been timed. The measured time is in the result section.
 - Server start: session 1 took 100, 125 and 105 seconds to be ready. Four servers is about 7 to 9 minutes if V2 is similar.
 - Benchmark runs: session 1 runs of this size took about 30 to 60 seconds each. Five runs is about 5 minutes.
 - Setup on a fresh pod, and reading results between steps: the rest.
@@ -129,3 +129,26 @@ Pack `logs` and `results`, download them, check the checksum on the Mac, and onl
 
 ## What was tested without a GPU
 `tests/test_gate_report.py` feeds the report made-up evidence for every PASS, HOLD and FAIL path, and the real session 1 logs, which it must refuse (they ran V1). `tests/test_v2_gate_sh.py` runs the whole script against a stand-in `vllm`. None of that shows that real vLLM prints the lines the report looks for.
+
+## Result of the run on 30 Nov 2026
+
+**V2 compatibility validated.** All four arms ran on Model Runner V2 on one A40, and all ten checks passed. The detailed measurements are in [`evidence/gate-v2/README.md`](../evidence/gate-v2/README.md). The raw files are in `evidence/gate-v2/`, with checksums in `SHA256SUMS`.
+
+**Performance findings pending.** The gate does not show whether Dynamic SD improves performance. That needs the controlled benchmark, which has not been run.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Model Runner V2 is the runner | Pass on all four arms |
+| 2 | Prefix caching is off | Pass |
+| 3 | Token budget is 2048 | Pass. The no-speculation arm does not print its resolved scheduling budget, so for that arm it stays unconfirmed |
+| 4 | CUDA graph mode | Pass. Same mode on all four arms, no override warning |
+| 5 | EAGLE-3 works on every speculative arm | Pass |
+| 6 | Dynamic SD at concurrency 4 | Pass (3.00 draft tokens per draft; the line is 2.90) |
+| 7 | Dynamic SD at concurrency 32 | Pass (1.05; the line is 1.5) |
+| 8 | No failed requests | Pass |
+| 9 | Output consistency | Pass. Recorded, not judged |
+| 10 | GPU memory and resources | Pass |
+
+**Time and cost.** The script's session clock read 33 minutes at the end of the last arm. That clock counts from the start of setup, so the pod existed for longer than that (deploying, cloning, packing and downloading are outside it). The estimate was 30 to 45 minutes. At the list price of $0.59 per hour, the script's own estimate at that point was $0.33. That is the script's estimate and not the RunPod bill. The RunPod console has the real figures.
+
+**Still open after the gate.** The no-speculation scheduling budget is unconfirmed, asynchronous scheduling was not checked, and the Dynamic SD KV cache is 4.8% larger than the K=3 cache for a reason we do not know. The README of the evidence folder lists these under "Known limits".

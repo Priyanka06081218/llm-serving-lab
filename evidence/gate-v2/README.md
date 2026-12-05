@@ -97,7 +97,7 @@ The full report is the last block of `logs/v2gate.log`. Look for the last "V2 ga
 
 ## Where it ran
 
-- Date: 30 November 2026 (UTC). About 35 minutes of pod time.
+- Date: 30 November 2026 (UTC). The validation script's session clock recorded approximately 33 minutes from the start of setup through the end of the final validation arm. This does not represent the full pod runtime. The script's estimated GPU cost is based on the configured list price; actual charges should be verified in the RunPod console.
 - GPU: one NVIDIA A40 (46,068 MiB) on RunPod. Driver 595.112.07, CUDA 13.2.
 - Software: vLLM 0.33.0, torch 2.14.0+cu132, transformers 5.20.2, Python 3.12.3. These are the same versions as session 1.
 - Code: repo commit 39240f4 (the full hash is in `logs/env.txt`).

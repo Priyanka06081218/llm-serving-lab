@@ -247,7 +247,7 @@ This entry records changes to the experiment setup that I made after session 1. 
 |---|---|---|
 | Prefix caching | On (the vLLM default) | Off for every arm |
 | `max_num_batched_tokens` | Not set (2048 by default, by my reading of the code) | 2048, set explicitly for every arm |
-| Model runner | V1 (`VLLM_USE_V2_MODEL_RUNNER=0`) | V2 (`=1`), **not yet checked on the A40** |
+| Model runner | V1 (`VLLM_USE_V2_MODEL_RUNNER=0`) | V2 (`=1`), checked on the A40 on 30 Nov 2026 (see below) |
 
 vLLM 0.33.0, Qwen3-8B with the EAGLE-3 speculator, one A40, `--max-num-seqs 64` and `--max-model-len 4096` stay the same. So do the four arms and the research question.
 
@@ -269,6 +269,15 @@ I used V1 in session 1 because the Dynamic SD docs' examples set `VLLM_USE_V2_MO
 
 **If V2 fails.** I use V1 with `PIECEWISE` on every arm, so only the K policy differs. Results from V1 with each arm's own default graph mode would be labelled as end-to-end configuration comparisons, not as measurements of the Dynamic SD policy. The scripts do not have this fallback yet. I will add it only if V2 fails.
 
-**Upstream state.** vLLM 0.33.0 (code read on 25 and 26 Nov 2026). V2 has not been run on the A40.
+**What the V2 check showed (30 Nov 2026).** I ran the check on one A40 with this exact model and speculator. All ten checks in `docs/v2-gate-checklist.md` passed. Raw files and checksums are in `evidence/gate-v2/`.
+- All four arms started with V2. Prefix caching was off and the token budget was 2048 on every arm.
+- The resolved CUDA graph mode was `FULL_AND_PIECEWISE` on all four arms, with both graph kinds captured and no override warning. So the Dynamic SD arm no longer differs from the others in graph mode.
+- K=1, K=3 and Dynamic SD all produced drafts.
+- Draft tokens per draft was 3.00 at concurrency 4 and 1.05 at concurrency 32, the same as F-003 on V1. These counters include the warmup requests.
+- No failed requests. No out-of-memory errors. KV cache sizes: 169,504 tokens (no speculation), 149,072 (K=1), 147,248 (K=3), 154,352 (Dynamic SD).
 
-**Re-check.** After the V2 check on the A40, and after any vLLM upgrade.
+**What the check does not show.** It says nothing about which arm is faster, and each arm was run once. The no-speculation arm still does not print its resolved scheduling budget. I did not check asynchronous scheduling. The Dynamic SD KV cache is 4.8% larger than the K=3 cache, although both allow at most 3 draft tokens. I don't know why. The fallback (V1 with `PIECEWISE` on every arm) was not needed and is still not implemented.
+
+**Upstream state.** vLLM 0.33.0 (code read on 25 and 26 Nov 2026; V2 run on the A40 on 30 Nov 2026).
+
+**Re-check.** After any vLLM upgrade, or any change to the server settings.
