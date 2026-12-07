@@ -213,4 +213,4 @@ The harness has CPU tests that must pass before Session A:
 
 ## Changes after this commit
 
-None yet.
+**7 December 2026: best static K and failed requests (section 10).** This clarifies the frozen method. It is not a new experimental decision. If any profile run used to choose the best static K has a failed request, a missing result or no valid median TPOT, the selection stops. The evidence is kept and the cause is found. Missing measurements are never filled in, and K is never chosen from incomplete data. Any replacement run keeps the original evidence and records why it was rerun. This matches the table sweep (section 6). Held-out evaluation keeps its own rule (section 9): failed requests give NOT JUDGED — FAILED REQUESTS, and the failures are still reported.
