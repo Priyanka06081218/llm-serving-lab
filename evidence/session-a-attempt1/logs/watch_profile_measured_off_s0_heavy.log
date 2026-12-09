@@ -1,0 +1,4 @@
+samples: 84 (saved to /workspace/logs/running_profile_measured_off_s0_heavy.csv)
+running requests: min 0, mean 24.7, max 56
+running requests while busy (samples with at least one running): mean 30.1 over 69 samples
+waiting requests: min 0, mean 0.0, max 0

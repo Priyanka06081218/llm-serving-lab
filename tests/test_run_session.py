@@ -192,6 +192,7 @@ def test_session_a_then_b(tmp_path, monkeypatch):
     serves = [line for line in (work / "logs" / "commands.log").read_text().splitlines() if " serve Qwen" in line]
     assert len(serves) == 1 + 2 + 12
     assert all("--disable-prefix-caching" in s and "--max-num-batched-tokens 2048" in s for s in serves)
+    assert all("VLLM_HTTP_TIMEOUT_KEEP_ALIVE=75" in s for s in serves)
 
     # The archive holds the checksum list and every file it names.
     (archive,) = list(work.glob("session_A_*.tgz"))

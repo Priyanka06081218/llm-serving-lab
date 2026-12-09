@@ -88,6 +88,16 @@ def test_every_arm_gets_the_same_controls(tmp_path):
         assert "--max-num-batched-tokens 2048" in command
         assert "--disable-prefix-caching" in command
         assert "VLLM_USE_V2_MODEL_RUNNER=1" in command
+        assert "VLLM_HTTP_TIMEOUT_KEEP_ALIVE=75" in command
+
+
+def test_server_keep_alive_outlasts_the_benchmark_client(tmp_path):
+    """The client in vllm bench serve 0.33.0 keeps idle connections for 60 s. If the server
+    closed them sooner, open-loop requests could fail (Session A attempt 1)."""
+    value = bash(f'source "{LIB}"; echo "$KEEP_ALIVE_ENV"', tmp_path).stdout.strip()
+    name, seconds = value.split("=")
+    assert name == "VLLM_HTTP_TIMEOUT_KEEP_ALIVE"
+    assert int(seconds) > 60
 
 
 def test_arms_differ_only_in_the_speculative_config(tmp_path):

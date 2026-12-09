@@ -1,0 +1,140 @@
+nohup: ignoring input
+== measured profile ==
+  Session clock: 41 min used, about $0.42 of GPU time at list price (the RunPod console shows the real bill).
+Starting server profile_off_s0 (off).
+  Session clock: 41 min used, about $0.42 of GPU time at list price (the RunPod console shows the real bill).
+  Starting server 'profile_off_s0'. Log: /workspace/logs/server_profile_off_s0.log
+  Server 'profile_off_s0' is up after about 45 seconds.
+  Session clock: 42 min used, about $0.42 of GPU time at list price (the RunPod console shows the real bill).
+Run profile_measured_off_s0_light (light, seed 0).
+  Session clock: 46 min used, about $0.47 of GPU time at list price (the RunPod console shows the real bill).
+Run profile_measured_off_s0_moderate (moderate, seed 0).
+  Session clock: 49 min used, about $0.49 of GPU time at list price (the RunPod console shows the real bill).
+Run profile_measured_off_s0_heavy (heavy, seed 0).
+WARNING: profile_measured_off_s0_heavy has 2 failed requests. Kept as evidence; its conditions will be NOT JUDGED — FAILED REQUESTS.
+Stopping server profile_off_s0.
+  Session clock: 50 min used, about $0.51 of GPU time at list price (the RunPod console shows the real bill).
+Starting server profile_k1_s0 (k1).
+  Session clock: 50 min used, about $0.51 of GPU time at list price (the RunPod console shows the real bill).
+  Starting server 'profile_k1_s0'. Log: /workspace/logs/server_profile_k1_s0.log
+  Server 'profile_k1_s0' is up after about 55 seconds.
+  Session clock: 51 min used, about $0.51 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 0.0, 'draft_tokens': 0.0, 'accepted_tokens': 0.0}
+Run profile_measured_k1_s0_light (light, seed 0).
+  snapshot saved: {'drafts': 29723.0, 'draft_tokens': 29723.0, 'accepted_tokens': 19180.0}
+  == profile_measured_k1_s0_light ==
+  drafts: 29723   draft tokens: 29723   accepted tokens: 19180
+  draft tokens per draft: 1.00
+  acceptance rate (accepted / draft tokens): 0.65
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+  Session clock: 55 min used, about $0.56 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 29723.0, 'draft_tokens': 29723.0, 'accepted_tokens': 19180.0}
+Run profile_measured_k1_s0_moderate (moderate, seed 0).
+  snapshot saved: {'drafts': 59448.0, 'draft_tokens': 59448.0, 'accepted_tokens': 38203.0}
+  == profile_measured_k1_s0_moderate ==
+  drafts: 29725   draft tokens: 29725   accepted tokens: 19023
+  draft tokens per draft: 1.00
+  acceptance rate (accepted / draft tokens): 0.64
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+  Session clock: 57 min used, about $0.58 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 59448.0, 'draft_tokens': 59448.0, 'accepted_tokens': 38203.0}
+Run profile_measured_k1_s0_heavy (heavy, seed 0).
+  snapshot saved: {'drafts': 89175.0, 'draft_tokens': 89175.0, 'accepted_tokens': 57377.0}
+  == profile_measured_k1_s0_heavy ==
+  drafts: 29727   draft tokens: 29727   accepted tokens: 19174
+  draft tokens per draft: 1.00
+  acceptance rate (accepted / draft tokens): 0.65
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+Stopping server profile_k1_s0.
+  Session clock: 59 min used, about $0.59 of GPU time at list price (the RunPod console shows the real bill).
+Starting server profile_k3_s0 (k3).
+  Session clock: 59 min used, about $0.59 of GPU time at list price (the RunPod console shows the real bill).
+  Starting server 'profile_k3_s0'. Log: /workspace/logs/server_profile_k3_s0.log
+  Server 'profile_k3_s0' is up after about 60 seconds.
+  Session clock: 60 min used, about $0.60 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 0.0, 'draft_tokens': 0.0, 'accepted_tokens': 0.0}
+Run profile_measured_k3_s0_light (light, seed 0).
+  snapshot saved: {'drafts': 22151.0, 'draft_tokens': 66453.0, 'accepted_tokens': 27007.0}
+  == profile_measured_k3_s0_light ==
+  drafts: 22151   draft tokens: 66453   accepted tokens: 27007
+  draft tokens per draft: 3.00
+  acceptance rate (accepted / draft tokens): 0.41
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+  Session clock: 64 min used, about $0.65 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 22151.0, 'draft_tokens': 66453.0, 'accepted_tokens': 27007.0}
+Run profile_measured_k3_s0_moderate (moderate, seed 0).
+  snapshot saved: {'drafts': 44384.0, 'draft_tokens': 133152.0, 'accepted_tokens': 54062.0}
+  == profile_measured_k3_s0_moderate ==
+  drafts: 22233   draft tokens: 66699   accepted tokens: 27055
+  draft tokens per draft: 3.00
+  acceptance rate (accepted / draft tokens): 0.41
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+  Session clock: 66 min used, about $0.67 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 44384.0, 'draft_tokens': 133152.0, 'accepted_tokens': 54062.0}
+Run profile_measured_k3_s0_heavy (heavy, seed 0).
+  snapshot saved: {'drafts': 66553.0, 'draft_tokens': 199659.0, 'accepted_tokens': 81221.0}
+  == profile_measured_k3_s0_heavy ==
+  drafts: 22169   draft tokens: 66507   accepted tokens: 27159
+  draft tokens per draft: 3.00
+  acceptance rate (accepted / draft tokens): 0.41
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+Stopping server profile_k3_s0.
+  Session clock: 68 min used, about $0.68 of GPU time at list price (the RunPod console shows the real bill).
+Starting server profile_dynamic_s0 (dynamic).
+  Session clock: 68 min used, about $0.68 of GPU time at list price (the RunPod console shows the real bill).
+  Starting server 'profile_dynamic_s0'. Log: /workspace/logs/server_profile_dynamic_s0.log
+  Server 'profile_dynamic_s0' is up after about 115 seconds.
+  Session clock: 69 min used, about $0.70 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 0.0, 'draft_tokens': 0.0, 'accepted_tokens': 0.0}
+Run profile_measured_dynamic_s0_light (light, seed 0).
+  snapshot saved: {'drafts': 22243.0, 'draft_tokens': 66729.0, 'accepted_tokens': 27160.0}
+  == profile_measured_dynamic_s0_light ==
+  drafts: 22243   draft tokens: 66729   accepted tokens: 27160
+  draft tokens per draft: 3.00
+  acceptance rate (accepted / draft tokens): 0.41
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+  Session clock: 74 min used, about $0.74 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 22243.0, 'draft_tokens': 66729.0, 'accepted_tokens': 27160.0}
+Run profile_measured_dynamic_s0_moderate (moderate, seed 0).
+  snapshot saved: {'drafts': 44224.0, 'draft_tokens': 132672.0, 'accepted_tokens': 54061.0}
+  == profile_measured_dynamic_s0_moderate ==
+  drafts: 21981   draft tokens: 65943   accepted tokens: 26901
+  draft tokens per draft: 3.00
+  acceptance rate (accepted / draft tokens): 0.41
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+  Session clock: 76 min used, about $0.76 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 44224.0, 'draft_tokens': 132672.0, 'accepted_tokens': 54061.0}
+Run profile_measured_dynamic_s0_heavy (heavy, seed 0).
+  snapshot saved: {'drafts': 66245.0, 'draft_tokens': 198735.0, 'accepted_tokens': 80772.0}
+  == profile_measured_dynamic_s0_heavy ==
+  drafts: 22021   draft tokens: 66063   accepted tokens: 26711
+  draft tokens per draft: 3.00
+  acceptance rate (accepted / draft tokens): 0.40
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+Stopping server profile_dynamic_s0.
+  Session clock: 77 min used, about $0.78 of GPU time at list price (the RunPod console shows the real bill).
+Starting server profile_k1_s1 (k1).
+  Session clock: 77 min used, about $0.78 of GPU time at list price (the RunPod console shows the real bill).
+  Starting server 'profile_k1_s1'. Log: /workspace/logs/server_profile_k1_s1.log
+  Server 'profile_k1_s1' is up after about 80 seconds.
+  Session clock: 79 min used, about $0.79 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 0.0, 'draft_tokens': 0.0, 'accepted_tokens': 0.0}
+Run profile_measured_k1_s1_light (light, seed 1).
+  snapshot saved: {'drafts': 29382.0, 'draft_tokens': 29382.0, 'accepted_tokens': 18761.0}
+  == profile_measured_k1_s1_light ==
+  drafts: 29382   draft tokens: 29382   accepted tokens: 18761
+  draft tokens per draft: 1.00
+  acceptance rate (accepted / draft tokens): 0.64
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+  Session clock: 83 min used, about $0.83 of GPU time at list price (the RunPod console shows the real bill).
+  snapshot saved: {'drafts': 29382.0, 'draft_tokens': 29382.0, 'accepted_tokens': 18761.0}
+Run profile_measured_k1_s1_moderate (moderate, seed 1).
+  snapshot saved: {'drafts': 58816.0, 'draft_tokens': 58816.0, 'accepted_tokens': 37550.0}
+  == profile_measured_k1_s1_moderate ==
+  drafts: 29434   draft tokens: 29434   accepted tokens: 18789
+  draft tokens per draft: 1.00
+  acceptance rate (accepted / draft tokens): 0.64
+  Note: these counters include the benchmark's warmup requests. The result file's spec_decode_* fields do not.
+WARNING: profile_measured_k1_s1_moderate has 1 failed requests. Kept as evidence; its conditions will be NOT JUDGED — FAILED REQUESTS.
+Stopping server profile_k1_s1.
+STOPPED: 2 runs in this step had failed requests. Stopping to find the cause before spending more.

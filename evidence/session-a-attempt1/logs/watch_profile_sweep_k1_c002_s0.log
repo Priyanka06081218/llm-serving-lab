@@ -1,0 +1,4 @@
+samples: 96 (saved to /workspace/logs/running_profile_sweep_k1_c002_s0.csv)
+running requests: min 0, mean 1.6, max 2
+running requests while busy (samples with at least one running): mean 2.0 over 79 samples
+waiting requests: min 0, mean 0.0, max 0

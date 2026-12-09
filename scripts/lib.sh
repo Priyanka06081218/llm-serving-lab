@@ -19,6 +19,17 @@ CLOCK_FILE="$LOG_DIR/session_start"
 PRICE_PER_HOUR="${PRICE_PER_HOUR:-0.59}"
 MAX_HOURS="${MAX_HOURS:-3}"
 
+# HTTP keep-alive on the server, the same for every arm. The benchmark client in
+# vLLM 0.33.0 keeps idle connections open for 60 s (vllm/benchmarks/serve.py,
+# keepalive_timeout=60), but the server closes them after VLLM_HTTP_TIMEOUT_KEEP_ALIVE
+# seconds, 5 by default. Under open-loop traffic a request can then go out on a
+# connection the server is just closing, and it fails with "Server disconnected" or
+# "Connection reset by peer". That stopped Session A attempt 1 (see
+# docs/experiment-design.md, Changes, 9 Dec 2026, and tools/keepalive_repro/).
+# 75 s keeps the server's limit above the client's, so the client always closes first.
+# It changes only how long idle connections stay open, not scheduling or compute.
+KEEP_ALIVE_ENV="VLLM_HTTP_TIMEOUT_KEEP_ALIVE=75"
+
 # The speculative-decoding settings the session scripts use: static K=1, static K=3,
 # and Dynamic SD with the throwaway table from the smoke test.
 # validate_gpu.sh uses them after sourcing this file.
@@ -104,7 +115,7 @@ start_server() {
     return 1
   fi
   local log="$LOG_DIR/server_${name}.log"
-  local cmd=(env "$runner" vllm serve "$MODEL"
+  local cmd=(env "$runner" "$KEEP_ALIVE_ENV" vllm serve "$MODEL"
     --max-model-len 4096 --gpu-memory-utilization 0.90 --max-num-seqs 64
     --max-num-batched-tokens 2048
     --port "$PORT" "$cache" "$@")

@@ -1,0 +1,4 @@
+samples: 69 (saved to /workspace/logs/running_profile_capacity_off_c064_s0.csv)
+running requests: min 0, mean 36.0, max 64
+running requests while busy (samples with at least one running): mean 47.8 over 52 samples
+waiting requests: min 0, mean 0.9, max 38
