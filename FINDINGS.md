@@ -281,3 +281,70 @@ I used V1 in session 1 because the Dynamic SD docs' examples set `VLLM_USE_V2_MO
 **Upstream state.** vLLM 0.33.0 (code read on 25 and 26 Nov 2026; V2 run on the A40 on 30 Nov 2026).
 
 **Re-check.** After any vLLM upgrade, or any change to the server settings.
+
+## F-006: Controlled benchmark — Dynamic SD against no speculation and static K (vLLM 0.33.0, one A40)
+
+**What this was.** The experiment fixed in `docs/experiment-design.md` before the controlled runs. Session A (9 Dec 2026 UTC, profile workload) built the Dynamic SD table and picked the best static K. Session B (10 Dec 2026 UTC, held-out workload: rag, math_reasoning, translation) used those two decisions unchanged, on task types they were not chosen on. Session B gives the headline results; Session A is in-sample. Raw files and checksums: `evidence/session-a/` and `evidence/session-b/`.
+
+**Setup.** One NVIDIA A40, vLLM 0.33.0, Model Runner V2, `Qwen/Qwen3-8B` with `RedHatAI/Qwen3-8B-speculator.eagle3`, prefix caching off, token budget 2048, `--max-num-seqs 64`, server keep-alive 75 s (F-007). Four arms: no speculation, static K=1, static K=3, and Dynamic SD with the table `[[1,45,3],[46,64,1]]`. Open-loop Poisson arrivals at 20%, 50% and 85% of the measured no-speculation throughput (closed loop, 64 concurrent requests), measured separately for each workload. Three seeds, 240 prompts per run, a fresh server per arm and seed. Session A picked static K=3 as the reference.
+
+**Result (Session B, held-out).** All 36 runs completed 240 of 240 requests: 8,640 requests, none failed. No condition needed escalation.
+
+| Load | Against | Median TPOT | Median TTFT | Verdict |
+|---|---|---|---|---|
+| light | no speculation | −47.4, −48.4, −47.5% | +13.3, +10.7, +11.7% | HURTS |
+| moderate | no speculation | −47.8, −48.4, −47.6% | +9.8, +10.0, +11.9% | HURTS |
+| heavy | no speculation | −48.1, −47.6, −46.5% | +10.2, +8.5, +6.9% | HURTS |
+| all three | static K=3 | within ±1% | within ±4% | NO CLEAR DIFFERENCE |
+
+**How to read it.** Dynamic SD cut the median time per output token by 46 to 48%, but the median time to first token went up by 7 to 13%. Every seed was past the +5% TTFT line fixed before the runs, so the verdict against no speculation is HURTS. The label is misleading without both numbers next to it.
+
+In absolute terms, at light load the first token arrived at about 119 ms instead of 105 to 108 ms, while the whole response took about 2.5 s instead of 4.6 to 5.0 s. At heavy load, 98 to 100% of requests met TTFT ≤ 1 s and TPOT ≤ 50 ms with Dynamic SD, against 68 to 85% without speculation. These are descriptive and change no verdict.
+
+**Dynamic SD behaved as static K=3.** In all nine Dynamic SD runs of each session, the draft counters gave draft tokens = exactly 3 x drafts. The table allows only K=1 and K=3, so every draft used K=3. The table switches to K=1 at 46 scheduled requests. The most requests the client had in flight was 38 in Session A and 41 in Session B, and the server's sampled running-request gauge was lower still. Those peaks explain why it never switched; the counters are what show which K was used.
+
+The K=1 tier was never used. So this experiment gives no evidence for or against adapting K.
+
+**Session A agrees (in-sample).** Same verdicts at all three loads: against no speculation, TPOT −44.4 to −45.8% and TTFT +6.2 to +14.0%, HURTS; against static K=3, NO CLEAR DIFFERENCE.
+
+**Additional observation (exploratory).** At light load in Session B, the median TTFT was about 105 to 108 ms without speculation, 109 to 110 ms with static K=1 and 119 to 120 ms with static K=3. The first-token cost grows with K. That fits the idea that draft work slows the steps that produce the first token, but these runs do not show the cause, and I have not tested it.
+
+**What this does not show.**
+- Whether adapting K helps: the policy never picked K=1.
+- Other GPUs, models, output lengths, or loads above 85% of the measured throughput.
+- Why TTFT is slower.
+- Whether a 5% TTFT line suits every application. A different line could give a different label; the measured differences are in the tables either way.
+- Whether the $5 budget was kept. The RunPod balance was checked, not the total spent. This limits the cost claim, not any latency measurement.
+
+**Upstream state.** In vLLM 0.33.0, Dynamic SD picks K by the number of requests scheduled in the step (F-003). At the last upstream check (25 Nov 2026), PR #66647 proposed using the number of running requests instead. Running requests can never exceed the client's in-flight count, which stayed at 41 or below, so I expect K=3 under that rule too. I have not run it. Upstream not re-checked since 25 Nov 2026.
+
+**Re-check.** After a vLLM upgrade, a change to the server settings, or loads that reach the table's switch point.
+
+## F-007: Connection failures from a keep-alive mismatch (vLLM 0.33.0 bench client and server)
+
+**What happened.** Session A attempt 1 (8 Dec 2026) stopped by its own rule after two measured runs had failed requests: 2 of 240 in `profile_measured_off_s0_heavy` (`Connection reset by peer`) and 1 of 240 in `profile_measured_k1_s1_moderate` (`Server disconnected`). The failures were in the connection, not in the server's answers, and they hit the no-speculation and K=1 arms, so they were not caused by Dynamic SD. Evidence: `evidence/session-a-attempt1/`.
+
+**Likely cause (source reading and reproduction).** In vLLM 0.33.0 the benchmark client keeps idle connections open for 60 seconds (`vllm/benchmarks/serve.py`, `keepalive_timeout=60`). The API server closes idle connections after `VLLM_HTTP_TIMEOUT_KEEP_ALIVE` seconds, 5 by default. Open-loop arrivals leave connections idle for random gaps between requests, so the client can reuse a connection just as the server closes it. The source settings identify the mismatch; the stand-in reproduction below shows that it produces these two errors.
+
+**Reproduction without vLLM.** `tools/keepalive_repro/` pairs a stand-in uvicorn server with an `aiohttp` client set up like the vLLM 0.33.0 bench client, on a CPU:
+
+| Server | Keep-alive | Requests | Failed |
+|---|---|---|---|
+| busy event loop | 5 s | 3,200 | 14 (10 `Server disconnected`, 4 `Connection reset by peer`) |
+| busy event loop | 75 s | 3,200 | 0 |
+| idle event loop | 5 s | 2,500 | 0 |
+
+The failures appeared only when the server's event loop was busy, as a vLLM server is while streaming tokens.
+
+**The fix.** Every server now starts with `VLLM_HTTP_TIMEOUT_KEEP_ALIVE=75`, longer than the client's 60 seconds (`scripts/lib.sh`, commit 33b86a0). Only the server keep-alive changed. The benchmark client, model, workloads, traffic settings and decision rules stayed the same, and no automatic retries were added: a failed request still counts as failed. Attempt 1 is kept as diagnostic evidence only; nothing from it was used for a decision or a result.
+
+**On the real servers.** After the fix, Session A and Session B ran 88 benchmark runs on 28 servers, all with keep-alive 75: 18,880 requests, none failed. That includes the 72 measured runs (17,280 requests); the rest are the capacity and sweep runs. Evidence: `evidence/session-a/`, `evidence/session-b/`.
+
+**What this does not show.**
+- That keep-alive was the only possible cause on the A40. The before and after runs were on different pods and days, so this is not a controlled test on vLLM itself. The controlled test is the stand-in reproduction, which is not vLLM.
+- How often this affects other users. It depends on load, timing and the arrival pattern.
+- Whether 75 s is the best value. It is just longer than the client's 60 s.
+
+**Upstream state.** vLLM 0.33.0 source. I have not checked whether newer vLLM has changed either default. That check comes before any upstream issue or PR.
+
+**Re-check.** After a vLLM upgrade, or if the benchmark client or server keep-alive settings change.
