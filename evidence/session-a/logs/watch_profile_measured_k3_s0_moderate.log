@@ -1,0 +1,4 @@
+samples: 112 (saved to /workspace/logs/running_profile_measured_k3_s0_moderate.csv)
+running requests: min 0, mean 8.7, max 19
+running requests while busy (samples with at least one running): mean 9.9 over 99 samples
+waiting requests: min 0, mean 0.0, max 0

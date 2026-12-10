@@ -1,0 +1,253 @@
+{
+  "capacity": 5.164938873837606,
+  "chosen_arm": "k3",
+  "chosen_k": 3,
+  "pairs": [
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s0_light.json",
+          "sha256": "223b5fe7d51a363fe65b368eebeb4973a58c14999c5fd9294f895dc2b4636bb7"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s0_light.json",
+          "sha256": "9f3ef1f05df5df7e76198517b6d3243b2f23874e1b4b6a162fd792c38f72bace"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s0_light.json",
+          "sha256": "4be6b112e02a27598cc5915ca99d6c9e6231a460af27cca0593c9fef98b3caa2"
+        }
+      },
+      "level": "light",
+      "median_tpot_ms": {
+        "k1": 20.92451415031546,
+        "k3": 17.340653439960832,
+        "off": 31.38232152741301
+      },
+      "rate": "1.0",
+      "ratio_k1_over_off": 0.6667611933055217,
+      "ratio_k3_over_off": 0.5525612063088917,
+      "seed": 0
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s0_moderate.json",
+          "sha256": "1eb52f4411c48a81e3c5fe15c6ef3d523196a6816556ff751e4c8427e1288990"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s0_moderate.json",
+          "sha256": "d52a9140a56329f33fa99419496813d254b5b3346593da0421ab1ab7cc07b759"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s0_moderate.json",
+          "sha256": "6b7401b96d7e9f439eac5cba2e34e07d2e18fd83d0c5155f99276f3703131e10"
+        }
+      },
+      "level": "moderate",
+      "median_tpot_ms": {
+        "k1": 24.806286913765142,
+        "k3": 20.368510702004034,
+        "off": 37.48085266863052
+      },
+      "rate": "2.6",
+      "ratio_k1_over_off": 0.6618389163415881,
+      "ratio_k3_over_off": 0.5434377622644481,
+      "seed": 0
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s0_heavy.json",
+          "sha256": "a9b56ef6e685cc47cb0859ee33577e58918f8fce5825ba09f3125b32769b55ec"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s0_heavy.json",
+          "sha256": "4910cf6b108c713b225e44d4d2780ec4a50b2711d55a477b3815ef2d3474b8da"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s0_heavy.json",
+          "sha256": "df05d4a1fcf9562f312e8b3451dbf48dde6c80c37f41386de4e1cac4a497d955"
+        }
+      },
+      "level": "heavy",
+      "median_tpot_ms": {
+        "k1": 31.811749313028297,
+        "k3": 25.405622598150316,
+        "off": 45.52577085972091
+      },
+      "rate": "4.4",
+      "ratio_k1_over_off": 0.6987635511115279,
+      "ratio_k3_over_off": 0.5580492569018317,
+      "seed": 0
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s1_light.json",
+          "sha256": "c8032e793089e2b3268506ba702395eee9488c9fe67db3862329912858fdca32"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s1_light.json",
+          "sha256": "cd5a84725d727a6db31bff4329226b27cfa84877db0c82ff16fda082bd3e8981"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s1_light.json",
+          "sha256": "1e1acaa6cacb72ea536344b7f8e51cd05d1dd1d3de733e07047c277f6c58078a"
+        }
+      },
+      "level": "light",
+      "median_tpot_ms": {
+        "k1": 20.807435924134854,
+        "k3": 17.445785293430216,
+        "off": 31.489065763364284
+      },
+      "rate": "1.0",
+      "ratio_k1_over_off": 0.6607828914487234,
+      "ratio_k3_over_off": 0.5540267667682724,
+      "seed": 1
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s1_moderate.json",
+          "sha256": "e9f5662808295fa595f8672c659294eae26c282017082dc400360feb64d3c87f"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s1_moderate.json",
+          "sha256": "5c307a1a5627d944e9ae613dc13938c3f53f770098eac97413697299ab8c8fa3"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s1_moderate.json",
+          "sha256": "3cacffa1ebf3fa421a330d4340adf12b485a47ff3769fadee95f13030deece3e"
+        }
+      },
+      "level": "moderate",
+      "median_tpot_ms": {
+        "k1": 25.27733458308909,
+        "k3": 20.43634560552663,
+        "off": 37.68364007243494
+      },
+      "rate": "2.6",
+      "ratio_k1_over_off": 0.6707774125456396,
+      "ratio_k3_over_off": 0.5423134698835936,
+      "seed": 1
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s1_heavy.json",
+          "sha256": "d0c6a45ab24169ce26757420189598d5ab5345b8b0e4ac9a7083f9651ba24ed3"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s1_heavy.json",
+          "sha256": "ed8f6b112203f085433abc63b8161dedf5ecd3c07efdc68d29183ea4acf75f07"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s1_heavy.json",
+          "sha256": "817d31154494c170c2b5180273531ab832e4c06247a7e5875a6d11d34a1d81a7"
+        }
+      },
+      "level": "heavy",
+      "median_tpot_ms": {
+        "k1": 31.860189345013044,
+        "k3": 25.199741951118067,
+        "off": 45.44648730426344
+      },
+      "rate": "4.4",
+      "ratio_k1_over_off": 0.7010484469725818,
+      "ratio_k3_over_off": 0.5544926229920969,
+      "seed": 1
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s2_light.json",
+          "sha256": "155308ceac1a53254651a251d648b0b960fe2375dcaa0f80fd1d635da3c7b0b0"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s2_light.json",
+          "sha256": "165ab3a87a042b4b12fa00b160363f8ba48b9732edd3247b9d699ca114cc8239"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s2_light.json",
+          "sha256": "39c5ce26f9f28a86f840bc3212fd7029e3d055aac4f67d4f272c19ecee6932a8"
+        }
+      },
+      "level": "light",
+      "median_tpot_ms": {
+        "k1": 20.63868313060608,
+        "k3": 17.28844366028541,
+        "off": 31.146519026124306
+      },
+      "rate": "1.0",
+      "ratio_k1_over_off": 0.6626320942412626,
+      "ratio_k3_over_off": 0.5550682452117566,
+      "seed": 2
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s2_moderate.json",
+          "sha256": "2b29f6dec66099a4f0fea18c698b815120e0ea3fdbd1c1e4f86476e1777ac908"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s2_moderate.json",
+          "sha256": "01174c3539a8c3d1c3acb741c561c30553c023a9259450cbb31d3e5d9598a46b"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s2_moderate.json",
+          "sha256": "30e5f9749e7eedfd11c93dfd695d6f9bdbec947250e1a47b31bc8b2c82195bf7"
+        }
+      },
+      "level": "moderate",
+      "median_tpot_ms": {
+        "k1": 24.989017246182897,
+        "k3": 20.500413679908664,
+        "off": 37.585070317896765
+      },
+      "rate": "2.6",
+      "ratio_k1_over_off": 0.6648655180055352,
+      "ratio_k3_over_off": 0.5454403439055706,
+      "seed": 2
+    },
+    {
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k1_s2_heavy.json",
+          "sha256": "40500df72701af6676fd4505bf41d2f0507dcde5b88bd16269f2e13a48f72bcd"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_measured_k3_s2_heavy.json",
+          "sha256": "12eafcfb6e9bd6c5b3c22f7dbd72bee1c9669c902ec3dce75d1a26ba7fcfdacc"
+        },
+        "off": {
+          "name": "/workspace/results/controlled/profile/profile_measured_off_s2_heavy.json",
+          "sha256": "ddaa862e3869dff0769c4dce3efea761cb7de022e3b24d9dfd8ffdc154a60067"
+        }
+      },
+      "level": "heavy",
+      "median_tpot_ms": {
+        "k1": 32.21404142231657,
+        "k3": 25.29235140548325,
+        "off": 45.99325848362593
+      },
+      "rate": "4.4",
+      "ratio_k1_over_off": 0.7004078963830123,
+      "ratio_k3_over_off": 0.5499143187362466,
+      "seed": 2
+    }
+  ],
+  "rates": {
+    "heavy": "4.4",
+    "light": "1.0",
+    "moderate": "2.6"
+  },
+  "reason": "K=3 has the lower score by 5% or more",
+  "rule": "docs/experiment-design.md section 10: score(K) = mean over 9 (rate, seed) pairs of median TPOT(K) / median TPOT(off); lower wins; within 5% choose K=1",
+  "score": {
+    "k1": 0.676430880039488,
+    "k3": 0.5505893325525232
+  },
+  "step": "best_static_k"
+}

@@ -1,0 +1,1458 @@
+W1209 22:12:19.569000 18561 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 22:12:19.570000 18561 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 22:12:19.571000 18561 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(APIServer pid=18561) INFO 12-09 22:12:27 [startup.py:38] 
+(APIServer pid=18561) INFO 12-09 22:12:27 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=18561) INFO 12-09 22:12:27 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.33.0
+(APIServer pid=18561) INFO 12-09 22:12:27 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen3-8B
+(APIServer pid=18561) INFO 12-09 22:12:27 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=18561) INFO 12-09 22:12:27 [startup.py:38] 
+(APIServer pid=18561) INFO 12-09 22:12:27 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'model': 'Qwen/Qwen3-8B', 'max_model_len': 4096, 'gpu_memory_utilization': 0.9, 'enable_prefix_caching': False, 'max_num_batched_tokens': 2048, 'max_num_seqs': 64, 'speculative_config': {'model': 'RedHatAI/Qwen3-8B-speculator.eagle3', 'method': 'eagle3', 'num_speculative_tokens': 3}}
+(APIServer pid=18561) INFO 12-09 22:12:28 [model.py:744] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=18561) INFO 12-09 22:12:28 [model.py:2170] Using max model len 4096
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+(APIServer pid=18561) INFO 12-09 22:12:29 [model.py:744] Resolved architecture: Eagle3LlamaForCausalLM
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=18561) INFO 12-09 22:12:29 [model.py:2170] Using max model len 40960
+(APIServer pid=18561) INFO 12-09 22:12:29 [speculative.py:1799] Overriding draft model max model len from 40960 to 4096
+(APIServer pid=18561) INFO 12-09 22:12:29 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=18561) WARNING 12-09 22:12:29 [vllm.py:2360] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1191.70it/s]
+W1209 22:12:37.500000 18809 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 22:12:37.501000 18809 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 22:12:37.502000 18809 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=18809) INFO 12-09 22:12:44 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='Qwen/Qwen3-8B', speculative_config=SpeculativeConfig(method='eagle3', model='RedHatAI/Qwen3-8B-speculator.eagle3', num_spec_tokens=3), tokenizer='Qwen/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3-8B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=18809) INFO 12-09 22:12:46 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_db2c6280c96b45cbb671bb4277844d5e backend=nccl
+(EngineCore pid=18809) INFO 12-09 22:12:46 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=18809) INFO 12-09 22:12:46 [gpu_worker.py:513] Using V2 Model Runner
+(EngineCore pid=18809) INFO 12-09 22:12:47 [model_runner.py:399] Loading model from scratch...
+(EngineCore pid=18809) INFO 12-09 22:12:48 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=18809) INFO 12-09 22:12:48 [flash_attn.py:1122] Using FlashAttention version 2
+(EngineCore pid=18809) INFO 12-09 22:12:48 [base_loader.py:82] Initializing model took 1.203336 seconds
+(EngineCore pid=18809) INFO 12-09 22:12:49 [weight_utils.py:1144] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 15.26 GiB. Available RAM: 4.66 GiB.
+(EngineCore pid=18809) INFO 12-09 22:12:49 [weight_utils.py:1174] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre) and the checkpoint size (15.26 GiB) exceeds 90% of available RAM (4.66 GiB).
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:02,  1.64it/s]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:01<00:01,  1.55it/s]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:01<00:01,  1.55it/s]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:02<00:00,  1.65it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  2.16it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  1.87it/s]
+
+(EngineCore pid=18809) INFO 12-09 22:12:52 [default_loader.py:506] Loading weights took 2.70 seconds
+(EngineCore pid=18809) INFO 12-09 22:12:52 [eagle3_utils.py:39] Using Eagle3 auxiliary layers from model: (2, 18, 33)
+(EngineCore pid=18809) INFO 12-09 22:12:52 [base_loader.py:82] Initializing model took 0.016723 seconds
+(EngineCore pid=18809) INFO 12-09 22:12:53 [weight_utils.py:1144] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 1.90 GiB. Available RAM: 5.43 GiB.
+(EngineCore pid=18809) INFO 12-09 22:12:53 [weight_utils.py:1167] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00, 578.21it/s]
+
+(EngineCore pid=18809) INFO 12-09 22:12:53 [default_loader.py:506] Loading weights took 0.36 seconds
+(EngineCore pid=18809) INFO 12-09 22:12:55 [model_runner.py:428] Model loading took 17.17 GiB memory and 7.820678 seconds
+(EngineCore pid=18809) INFO 12-09 22:12:55 [topk_topp_sampler.py:149] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=18809) INFO 12-09 22:12:55 [torch_utils.py:281] Reducing Torch threads from 48 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=18809) INFO 12-09 22:12:55 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=18809) INFO 12-09 22:12:56 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=4 num_submods=37
+(EngineCore pid=18809) INFO 12-09 22:12:56 [decorators.py:326] [backbone] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/b30d8411d6b4b2f4a63514d907d07d1ef287b97e60dbe734874a56252c3a4105/rank_0_0/model
+(EngineCore pid=18809) INFO 12-09 22:12:56 [monitor.py:62] [backbone] torch.compile took 0.44 s in total
+(EngineCore pid=18809) INFO 12-09 22:12:56 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.03 s
+(EngineCore pid=18809) INFO 12-09 22:12:57 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=2 num_submods=2
+(EngineCore pid=18809) INFO 12-09 22:12:57 [decorators.py:326] [eagle_head] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/b3a1d8019e97f2c36eb50d70ff20b0f7591e432efa2b0aedab6a0c50b43933cd/rank_0_0/model
+(EngineCore pid=18809) INFO 12-09 22:12:57 [monitor.py:62] [eagle_head] torch.compile took 0.08 s in total
+(EngineCore pid=18809) INFO 12-09 22:12:57 [monitor.py:91] [eagle_head] Initial profiling/warmup run took 0.00 s
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:07,  6.83it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:06,  7.44it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:06,  7.64it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:11,  4.27it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:09,  5.07it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:07,  5.76it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:06,  6.31it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:07,  5.49it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:06,  6.16it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:06,  6.81it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  7.30it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:05,  7.65it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:02<00:05,  6.90it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:05,  7.40it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:04,  7.76it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:04,  8.06it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:03,  8.55it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:04,  7.57it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:02<00:03,  8.54it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:02<00:03,  8.83it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:03<00:03,  7.64it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:03<00:03,  8.49it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:03<00:02,  8.74it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:03<00:02,  8.67it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:03<00:02,  8.76it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:03<00:02,  9.58it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:04<00:02,  8.35it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:04<00:01,  9.11it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:04<00:01,  9.76it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:04<00:01,  8.85it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:05<00:01,  9.37it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:05<00:00,  9.89it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:05<00:00,  8.85it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:05<00:00,  9.61it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:05<00:00, 10.24it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:06<00:00,  9.74it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:06<00:00,  8.24it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 13.52it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 13.50it/s]
+(EngineCore pid=18809) INFO 12-09 22:13:05 [speculator.py:110] Capturing model for speculator...
+Capturing prefill CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing prefill CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:00<00:00, 158.69it/s]Capturing prefill CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:00<00:00, 184.73it/s]Capturing prefill CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:00<00:00, 187.96it/s]
+Capturing prefill CUDA graphs (FULL):   0%|          | 0/33 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):  30%|███       | 10/33 [00:00<00:00, 91.68it/s]Capturing prefill CUDA graphs (FULL):  73%|███████▎  | 24/33 [00:00<00:00, 117.78it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 33/33 [00:00<00:00, 134.09it/s]
+Capturing decode CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 11/11 [00:00<00:00, 126.28it/s]
+(EngineCore pid=18809) INFO 12-09 22:13:06 [model_runner.py:1163] Graph capturing finished in 8 secs, took 0.61 GiB
+(EngineCore pid=18809) INFO 12-09 22:13:06 [gpu_worker.py:772] Available KV cache memory: 21.81 GiB
+(EngineCore pid=18809) INFO 12-09 22:13:06 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8852 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9148. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=18809) INFO 12-09 22:13:06 [kv_cache_utils.py:1147] GPU KV cache size: 154,512 tokens, Maximum concurrency for 4,096 tokens per request: 37.72x
+(EngineCore pid=18809) INFO 12-09 22:13:06 [kernel_warmup.py:179] JIT kernel warmup starting.
+JIT kernel warmup (44 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]JIT kernel warmup (44 compile keys): 100%|██████████| 4/4 [00:00<00:00, 16.39kernel/s, _DecoratedTritonJitKernel (8 keys)]
+(EngineCore pid=18809) INFO 12-09 22:13:06 [kernel_warmup.py:192] JIT kernel warmup finished in 0.35s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:06,  7.59it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:06,  7.78it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:08,  5.87it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:07,  6.47it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:06,  6.63it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:06,  7.03it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:06,  6.40it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:06,  6.74it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:05,  7.29it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:05,  7.56it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  7.89it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:06,  6.38it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:01<00:05,  6.97it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:01<00:04,  7.46it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:04,  7.86it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:04,  8.17it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:04,  7.14it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:04,  7.73it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:02<00:03,  8.24it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:02<00:03,  8.62it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:02<00:03,  8.95it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:03<00:04,  7.07it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:03<00:03,  7.65it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:03<00:03,  8.14it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:03<00:02,  9.03it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:03<00:03,  7.88it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:03<00:02,  8.82it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:03<00:02,  9.42it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:04<00:02,  8.33it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:04<00:01,  8.99it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:04<00:01,  9.44it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:04<00:01,  9.16it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:04<00:01,  8.62it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:05<00:01,  9.37it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:05<00:00,  9.98it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:05<00:00,  9.88it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:05<00:00,  8.69it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:05<00:00,  9.69it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:05<00:00, 10.29it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:06<00:00,  9.02it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:06<00:00,  8.29it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/33 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/33 [00:00<00:02, 14.22it/s]Capturing CUDA graphs (FULL):  12%|█▏        | 4/33 [00:00<00:02, 14.36it/s]Capturing CUDA graphs (FULL):  18%|█▊        | 6/33 [00:00<00:01, 14.50it/s]Capturing CUDA graphs (FULL):  24%|██▍       | 8/33 [00:00<00:01, 13.82it/s]Capturing CUDA graphs (FULL):  30%|███       | 10/33 [00:00<00:01, 14.38it/s]Capturing CUDA graphs (FULL):  36%|███▋      | 12/33 [00:00<00:01, 15.03it/s]Capturing CUDA graphs (FULL):  42%|████▏     | 14/33 [00:00<00:01, 15.56it/s]Capturing CUDA graphs (FULL):  48%|████▊     | 16/33 [00:01<00:01, 15.77it/s]Capturing CUDA graphs (FULL):  55%|█████▍    | 18/33 [00:01<00:00, 15.29it/s]Capturing CUDA graphs (FULL):  61%|██████    | 20/33 [00:01<00:00, 16.01it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 22/33 [00:01<00:00, 16.60it/s]Capturing CUDA graphs (FULL):  73%|███████▎  | 24/33 [00:01<00:00, 16.94it/s]Capturing CUDA graphs (FULL):  79%|███████▉  | 26/33 [00:01<00:00, 17.42it/s]Capturing CUDA graphs (FULL):  85%|████████▍ | 28/33 [00:01<00:00, 16.99it/s]Capturing CUDA graphs (FULL):  91%|█████████ | 30/33 [00:01<00:00, 17.13it/s]Capturing CUDA graphs (FULL): 100%|██████████| 33/33 [00:02<00:00, 18.21it/s]Capturing CUDA graphs (FULL): 100%|██████████| 33/33 [00:02<00:00, 16.23it/s]
+(EngineCore pid=18809) INFO 12-09 22:13:16 [speculator.py:110] Capturing model for speculator...
+Capturing prefill CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing prefill CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:00<00:00, 151.34it/s]Capturing prefill CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:00<00:00, 176.14it/s]Capturing prefill CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:00<00:00, 181.59it/s]
+Capturing prefill CUDA graphs (FULL):   0%|          | 0/33 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):  21%|██        | 7/33 [00:00<00:00, 68.16it/s]Capturing prefill CUDA graphs (FULL):  73%|███████▎  | 24/33 [00:00<00:00, 126.38it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 33/33 [00:00<00:00, 136.69it/s]
+Capturing decode CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 11/11 [00:00<00:00, 124.16it/s]
+(EngineCore pid=18809) INFO 12-09 22:13:17 [model_runner.py:1163] Graph capturing finished in 10 secs, took 0.40 GiB
+(EngineCore pid=18809) INFO 12-09 22:13:17 [gpu_worker.py:1003] CUDA graph pool memory: 0.4 GiB (actual), 0.66 GiB (estimated), difference: 0.25 GiB (62.8%).
+(EngineCore pid=18809) INFO 12-09 22:13:17 [gpu_worker.py:1066] Free memory on device (44.08/44.42 GiB) on startup. Desired GPU memory utilization is (0.9, 39.98 GiB). Actual usage is 17.25 GiB for consumed memory (weights + non-torch), 0.92 GiB for peak activation, and 0.4 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=22827495424` (21.26 GiB) to fit into requested memory, or `--kv-cache-memory=27230269440` (25.36 GiB) to fully utilize gpu memory. Current kv cache memory in use is 21.81 GiB.
+(EngineCore pid=18809) INFO 12-09 22:13:18 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=18809) INFO 12-09 22:13:18 [core.py:405] init engine (profile, create kv cache, warmup model) took 23.44 s (compilation: 0.52 s)
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1031.10it/s]
+(EngineCore pid=18809) INFO 12-09 22:13:18 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=18809) WARNING 12-09 22:13:18 [vllm.py:2360] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=18561) INFO 12-09 22:13:19 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=18561) INFO 12-09 22:13:19 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=18561) INFO 12-09 22:13:19 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=18561) WARNING 12-09 22:13:19 [model.py:1907] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=18561) INFO 12-09 22:13:19 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:188] Available routes are:
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /docs, Methods: GET, HEAD
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=18561) INFO 12-09 22:13:19 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [18561]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51252 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51268 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51274 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34478 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34500 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34586 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34624 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34656 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34710 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34774 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34788 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34822 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42662 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42684 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42694 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42742 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42874 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42914 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42994 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43026 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:13:40 [loggers.py:335] Engine 000: Avg prompt throughput: 551.9 tokens/s, Avg generation throughput: 145.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=18561) INFO 12-09 22:13:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.26, Accepted throughput: 38.82 tokens/s, Drafted throughput: 92.11 tokens/s, Accepted: 818 tokens, Drafted: 1941 tokens, Per-position acceptance rate: 0.603, 0.416, 0.246, Avg Draft acceptance rate: 42.1%
+INFO:     127.0.0.1:43066 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35596 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35656 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35708 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35748 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35816 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35844 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35906 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35936 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:13:50 [loggers.py:335] Engine 000: Avg prompt throughput: 469.7 tokens/s, Avg generation throughput: 293.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.4%
+(APIServer pid=18561) INFO 12-09 22:13:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.20, Accepted throughput: 160.45 tokens/s, Drafted throughput: 400.38 tokens/s, Accepted: 1605 tokens, Drafted: 4005 tokens, Per-position acceptance rate: 0.619, 0.381, 0.203, Avg Draft acceptance rate: 40.1%
+INFO:     127.0.0.1:35978 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37416 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37460 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37478 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37492 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37536 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37570 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37598 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37610 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37638 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:14:00 [loggers.py:335] Engine 000: Avg prompt throughput: 84.3 tokens/s, Avg generation throughput: 209.6 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.9%
+(APIServer pid=18561) INFO 12-09 22:14:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.17, Accepted throughput: 113.38 tokens/s, Drafted throughput: 290.34 tokens/s, Accepted: 1134 tokens, Drafted: 2904 tokens, Per-position acceptance rate: 0.599, 0.367, 0.206, Avg Draft acceptance rate: 39.0%
+INFO:     127.0.0.1:37684 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35412 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35436 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35494 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35520 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35564 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35592 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35616 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35666 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35690 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:14:10 [loggers.py:335] Engine 000: Avg prompt throughput: 557.0 tokens/s, Avg generation throughput: 197.6 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.4%
+(APIServer pid=18561) INFO 12-09 22:14:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.27, Accepted throughput: 110.88 tokens/s, Drafted throughput: 261.86 tokens/s, Accepted: 1109 tokens, Drafted: 2619 tokens, Per-position acceptance rate: 0.644, 0.397, 0.229, Avg Draft acceptance rate: 42.3%
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35722 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49998 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50022 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50066 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50138 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50174 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50190 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50226 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:14:20 [loggers.py:335] Engine 000: Avg prompt throughput: 97.1 tokens/s, Avg generation throughput: 127.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+(APIServer pid=18561) INFO 12-09 22:14:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.21, Accepted throughput: 69.69 tokens/s, Drafted throughput: 172.77 tokens/s, Accepted: 697 tokens, Drafted: 1728 tokens, Per-position acceptance rate: 0.637, 0.384, 0.189, Avg Draft acceptance rate: 40.3%
+INFO:     127.0.0.1:50262 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49542 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49606 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49640 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49684 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49754 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49826 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49898 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:14:30 [loggers.py:335] Engine 000: Avg prompt throughput: 485.2 tokens/s, Avg generation throughput: 263.6 tokens/s, Running: 11 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.7%
+(APIServer pid=18561) INFO 12-09 22:14:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.16, Accepted throughput: 141.27 tokens/s, Drafted throughput: 365.61 tokens/s, Accepted: 1413 tokens, Drafted: 3657 tokens, Per-position acceptance rate: 0.600, 0.365, 0.194, Avg Draft acceptance rate: 38.6%
+INFO:     127.0.0.1:49940 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51664 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51710 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51734 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51830 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51878 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51914 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51978 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52028 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:14:40 [loggers.py:335] Engine 000: Avg prompt throughput: 339.3 tokens/s, Avg generation throughput: 302.7 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%
+(APIServer pid=18561) INFO 12-09 22:14:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.15, Accepted throughput: 162.38 tokens/s, Drafted throughput: 424.76 tokens/s, Accepted: 1624 tokens, Drafted: 4248 tokens, Per-position acceptance rate: 0.608, 0.359, 0.179, Avg Draft acceptance rate: 38.2%
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52106 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38788 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38882 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38924 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38970 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38992 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39060 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39084 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39136 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39180 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:14:50 [loggers.py:335] Engine 000: Avg prompt throughput: 185.8 tokens/s, Avg generation throughput: 164.1 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.9%
+(APIServer pid=18561) INFO 12-09 22:14:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.28, Accepted throughput: 91.98 tokens/s, Drafted throughput: 215.95 tokens/s, Accepted: 920 tokens, Drafted: 2160 tokens, Per-position acceptance rate: 0.667, 0.403, 0.208, Avg Draft acceptance rate: 42.6%
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39198 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42608 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42652 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42692 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42766 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42794 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42896 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:15:00 [loggers.py:335] Engine 000: Avg prompt throughput: 87.9 tokens/s, Avg generation throughput: 141.0 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%
+(APIServer pid=18561) INFO 12-09 22:15:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.19, Accepted throughput: 76.69 tokens/s, Drafted throughput: 194.07 tokens/s, Accepted: 767 tokens, Drafted: 1941 tokens, Per-position acceptance rate: 0.635, 0.365, 0.185, Avg Draft acceptance rate: 39.5%
+INFO:     127.0.0.1:42976 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38784 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38794 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38840 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38852 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38880 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38946 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38994 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39062 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39104 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:15:10 [loggers.py:335] Engine 000: Avg prompt throughput: 176.1 tokens/s, Avg generation throughput: 142.8 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.3%
+(APIServer pid=18561) INFO 12-09 22:15:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.30, Accepted throughput: 80.48 tokens/s, Drafted throughput: 185.96 tokens/s, Accepted: 805 tokens, Drafted: 1860 tokens, Per-position acceptance rate: 0.635, 0.419, 0.244, Avg Draft acceptance rate: 43.3%
+INFO:     127.0.0.1:39148 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52426 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52444 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52500 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52534 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52578 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52604 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52624 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52662 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52670 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:15:20 [loggers.py:335] Engine 000: Avg prompt throughput: 253.2 tokens/s, Avg generation throughput: 223.8 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.3%
+(APIServer pid=18561) INFO 12-09 22:15:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.19, Accepted throughput: 121.87 tokens/s, Drafted throughput: 306.81 tokens/s, Accepted: 1219 tokens, Drafted: 3069 tokens, Per-position acceptance rate: 0.614, 0.378, 0.199, Avg Draft acceptance rate: 39.7%
+INFO:     127.0.0.1:52672 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38448 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38510 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38536 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38614 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38646 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38694 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38802 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38850 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38890 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:15:30 [loggers.py:335] Engine 000: Avg prompt throughput: 27.4 tokens/s, Avg generation throughput: 112.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=18561) INFO 12-09 22:15:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.33, Accepted throughput: 64.49 tokens/s, Drafted throughput: 145.47 tokens/s, Accepted: 645 tokens, Drafted: 1455 tokens, Per-position acceptance rate: 0.654, 0.460, 0.216, Avg Draft acceptance rate: 44.3%
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38926 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35370 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35378 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35442 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35492 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35524 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35542 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35578 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35604 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:15:40 [loggers.py:335] Engine 000: Avg prompt throughput: 338.5 tokens/s, Avg generation throughput: 147.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.6%
+(APIServer pid=18561) INFO 12-09 22:15:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.10, Accepted throughput: 77.19 tokens/s, Drafted throughput: 210.87 tokens/s, Accepted: 772 tokens, Drafted: 2109 tokens, Per-position acceptance rate: 0.589, 0.339, 0.171, Avg Draft acceptance rate: 36.6%
+INFO:     127.0.0.1:35642 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47590 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47632 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47706 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47726 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47758 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47822 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47862 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47878 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47894 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:15:50 [loggers.py:335] Engine 000: Avg prompt throughput: 431.6 tokens/s, Avg generation throughput: 245.5 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.3%
+(APIServer pid=18561) INFO 12-09 22:15:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.23, Accepted throughput: 135.47 tokens/s, Drafted throughput: 330.53 tokens/s, Accepted: 1355 tokens, Drafted: 3306 tokens, Per-position acceptance rate: 0.610, 0.395, 0.225, Avg Draft acceptance rate: 41.0%
+INFO:     127.0.0.1:47922 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54730 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54764 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54802 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54818 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54840 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54882 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54912 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54936 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54946 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:16:00 [loggers.py:335] Engine 000: Avg prompt throughput: 227.0 tokens/s, Avg generation throughput: 171.1 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+(APIServer pid=18561) INFO 12-09 22:16:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.21, Accepted throughput: 93.79 tokens/s, Drafted throughput: 232.18 tokens/s, Accepted: 938 tokens, Drafted: 2322 tokens, Per-position acceptance rate: 0.624, 0.386, 0.202, Avg Draft acceptance rate: 40.4%
+INFO:     127.0.0.1:54956 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39528 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39538 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39544 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39552 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39562 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39594 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39618 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39648 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39666 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:16:10 [loggers.py:335] Engine 000: Avg prompt throughput: 448.2 tokens/s, Avg generation throughput: 263.5 tokens/s, Running: 6 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.5%
+(APIServer pid=18561) INFO 12-09 22:16:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.30, Accepted throughput: 149.05 tokens/s, Drafted throughput: 344.59 tokens/s, Accepted: 1491 tokens, Drafted: 3447 tokens, Per-position acceptance rate: 0.660, 0.413, 0.225, Avg Draft acceptance rate: 43.3%
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39686 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53858 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53878 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53918 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53930 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53958 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53974 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:16:20 [loggers.py:335] Engine 000: Avg prompt throughput: 188.2 tokens/s, Avg generation throughput: 159.9 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.2%
+(APIServer pid=18561) INFO 12-09 22:16:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.26, Accepted throughput: 89.38 tokens/s, Drafted throughput: 212.96 tokens/s, Accepted: 894 tokens, Drafted: 2130 tokens, Per-position acceptance rate: 0.651, 0.401, 0.207, Avg Draft acceptance rate: 42.0%
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54006 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57380 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57406 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57438 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57462 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57500 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57538 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57568 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57600 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57634 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:16:30 [loggers.py:335] Engine 000: Avg prompt throughput: 490.5 tokens/s, Avg generation throughput: 227.8 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%
+(APIServer pid=18561) INFO 12-09 22:16:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.15, Accepted throughput: 122.19 tokens/s, Drafted throughput: 317.67 tokens/s, Accepted: 1222 tokens, Drafted: 3177 tokens, Per-position acceptance rate: 0.618, 0.357, 0.179, Avg Draft acceptance rate: 38.5%
+INFO:     127.0.0.1:57672 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51132 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51158 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51196 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51230 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51234 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51268 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51284 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51296 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51324 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:16:40 [loggers.py:335] Engine 000: Avg prompt throughput: 478.0 tokens/s, Avg generation throughput: 308.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.7%
+(APIServer pid=18561) INFO 12-09 22:16:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.19, Accepted throughput: 167.47 tokens/s, Drafted throughput: 423.52 tokens/s, Accepted: 1675 tokens, Drafted: 4236 tokens, Per-position acceptance rate: 0.624, 0.378, 0.184, Avg Draft acceptance rate: 39.5%
+INFO:     127.0.0.1:51356 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32796 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32822 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32860 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32878 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32916 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32960 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33018 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33042 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:16:50 [loggers.py:335] Engine 000: Avg prompt throughput: 245.1 tokens/s, Avg generation throughput: 145.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=18561) INFO 12-09 22:16:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.27, Accepted throughput: 81.69 tokens/s, Drafted throughput: 193.47 tokens/s, Accepted: 817 tokens, Drafted: 1935 tokens, Per-position acceptance rate: 0.636, 0.394, 0.237, Avg Draft acceptance rate: 42.2%
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33112 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33218 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33242 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33294 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33320 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33352 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33372 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33390 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33420 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:17:00 [loggers.py:335] Engine 000: Avg prompt throughput: 205.8 tokens/s, Avg generation throughput: 106.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=18561) INFO 12-09 22:17:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.16, Accepted throughput: 57.50 tokens/s, Drafted throughput: 148.19 tokens/s, Accepted: 575 tokens, Drafted: 1482 tokens, Per-position acceptance rate: 0.619, 0.364, 0.180, Avg Draft acceptance rate: 38.8%
+INFO:     127.0.0.1:33458 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48148 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48152 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48168 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48202 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48232 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48250 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48274 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48308 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48342 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:17:10 [loggers.py:335] Engine 000: Avg prompt throughput: 178.3 tokens/s, Avg generation throughput: 120.8 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+(APIServer pid=18561) INFO 12-09 22:17:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.26, Accepted throughput: 67.58 tokens/s, Drafted throughput: 160.46 tokens/s, Accepted: 676 tokens, Drafted: 1605 tokens, Per-position acceptance rate: 0.650, 0.394, 0.219, Avg Draft acceptance rate: 42.1%
+INFO:     127.0.0.1:48390 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36882 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36952 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36986 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37012 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37034 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37080 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37124 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37136 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37152 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:17:20 [loggers.py:335] Engine 000: Avg prompt throughput: 449.5 tokens/s, Avg generation throughput: 181.3 tokens/s, Running: 6 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%
+(APIServer pid=18561) INFO 12-09 22:17:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.12, Accepted throughput: 95.69 tokens/s, Drafted throughput: 255.58 tokens/s, Accepted: 957 tokens, Drafted: 2556 tokens, Per-position acceptance rate: 0.595, 0.352, 0.176, Avg Draft acceptance rate: 37.4%
+INFO:     127.0.0.1:37178 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55546 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55550 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55588 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55632 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55682 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55776 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55820 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55900 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:17:30 [loggers.py:335] Engine 000: Avg prompt throughput: 231.2 tokens/s, Avg generation throughput: 206.8 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.6%
+(APIServer pid=18561) INFO 12-09 22:17:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.27, Accepted throughput: 115.78 tokens/s, Drafted throughput: 274.15 tokens/s, Accepted: 1158 tokens, Drafted: 2742 tokens, Per-position acceptance rate: 0.647, 0.410, 0.210, Avg Draft acceptance rate: 42.2%
+INFO:     127.0.0.1:55944 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51818 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51838 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51880 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51910 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51928 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52006 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52038 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52094 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:17:40 [loggers.py:335] Engine 000: Avg prompt throughput: 280.7 tokens/s, Avg generation throughput: 197.2 tokens/s, Running: 6 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.7%
+(APIServer pid=18561) INFO 12-09 22:17:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.26, Accepted throughput: 110.07 tokens/s, Drafted throughput: 261.23 tokens/s, Accepted: 1101 tokens, Drafted: 2613 tokens, Per-position acceptance rate: 0.646, 0.396, 0.222, Avg Draft acceptance rate: 42.1%
+INFO:     127.0.0.1:52138 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50314 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50366 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50430 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42812 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50454 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50462 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50466 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50498 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50550 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50574 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50614 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50646 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:17:50 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 56.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=18561) INFO 12-09 22:17:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.34, Accepted throughput: 32.50 tokens/s, Drafted throughput: 72.59 tokens/s, Accepted: 325 tokens, Drafted: 726 tokens, Per-position acceptance rate: 0.678, 0.421, 0.244, Avg Draft acceptance rate: 44.8%
+INFO:     127.0.0.1:50692 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38238 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38256 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38304 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38316 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38354 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38388 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38434 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38466 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:18:00 [loggers.py:335] Engine 000: Avg prompt throughput: 207.0 tokens/s, Avg generation throughput: 0.4 tokens/s, Running: 7 reqs, Waiting: 1 reqs, GPU KV cache usage: 3.1%
+(APIServer pid=18561) INFO 12-09 22:18:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.30 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+INFO:     127.0.0.1:38582 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57766 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57790 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57834 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57838 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57886 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57922 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57964 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58020 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58058 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:18:10 [loggers.py:335] Engine 000: Avg prompt throughput: 835.2 tokens/s, Avg generation throughput: 496.4 tokens/s, Running: 12 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.2%
+(APIServer pid=18561) INFO 12-09 22:18:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.23, Accepted throughput: 274.06 tokens/s, Drafted throughput: 667.76 tokens/s, Accepted: 2742 tokens, Drafted: 6681 tokens, Per-position acceptance rate: 0.620, 0.391, 0.220, Avg Draft acceptance rate: 41.0%
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58094 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43266 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43302 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43364 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43390 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43412 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43452 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43490 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43520 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43534 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:18:20 [loggers.py:335] Engine 000: Avg prompt throughput: 733.8 tokens/s, Avg generation throughput: 444.2 tokens/s, Running: 7 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.0%
+(APIServer pid=18561) INFO 12-09 22:18:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.28, Accepted throughput: 250.34 tokens/s, Drafted throughput: 586.36 tokens/s, Accepted: 2504 tokens, Drafted: 5865 tokens, Per-position acceptance rate: 0.654, 0.401, 0.227, Avg Draft acceptance rate: 42.7%
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43584 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45260 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45288 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45344 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45422 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45462 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45512 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45548 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45580 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45588 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:18:30 [loggers.py:335] Engine 000: Avg prompt throughput: 953.2 tokens/s, Avg generation throughput: 625.1 tokens/s, Running: 9 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.6%
+(APIServer pid=18561) INFO 12-09 22:18:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.17, Accepted throughput: 336.58 tokens/s, Drafted throughput: 866.70 tokens/s, Accepted: 3367 tokens, Drafted: 8670 tokens, Per-position acceptance rate: 0.606, 0.366, 0.194, Avg Draft acceptance rate: 38.8%
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39968 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39984 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40026 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40096 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40132 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40170 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40188 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40210 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:18:40 [loggers.py:335] Engine 000: Avg prompt throughput: 541.2 tokens/s, Avg generation throughput: 389.6 tokens/s, Running: 12 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.4%
+(APIServer pid=18561) INFO 12-09 22:18:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.21, Accepted throughput: 213.61 tokens/s, Drafted throughput: 529.58 tokens/s, Accepted: 2137 tokens, Drafted: 5298 tokens, Per-position acceptance rate: 0.636, 0.375, 0.199, Avg Draft acceptance rate: 40.3%
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40250 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42014 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42020 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42032 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42076 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42104 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42128 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42186 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42282 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:18:50 [loggers.py:335] Engine 000: Avg prompt throughput: 382.7 tokens/s, Avg generation throughput: 417.6 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%
+(APIServer pid=18561) INFO 12-09 22:18:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.17, Accepted throughput: 225.67 tokens/s, Drafted throughput: 578.93 tokens/s, Accepted: 2257 tokens, Drafted: 5790 tokens, Per-position acceptance rate: 0.625, 0.364, 0.180, Avg Draft acceptance rate: 39.0%
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42332 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55796 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55826 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55840 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55884 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55940 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55984 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56012 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56032 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:19:00 [loggers.py:335] Engine 000: Avg prompt throughput: 879.8 tokens/s, Avg generation throughput: 566.9 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.9%
+(APIServer pid=18561) INFO 12-09 22:19:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.23, Accepted throughput: 313.06 tokens/s, Drafted throughput: 762.21 tokens/s, Accepted: 3131 tokens, Drafted: 7623 tokens, Per-position acceptance rate: 0.627, 0.392, 0.214, Avg Draft acceptance rate: 41.1%
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56094 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44900 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44912 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44936 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44992 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45018 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45060 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45100 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45156 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45224 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:19:10 [loggers.py:335] Engine 000: Avg prompt throughput: 924.0 tokens/s, Avg generation throughput: 547.1 tokens/s, Running: 15 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.0%
+(APIServer pid=18561) INFO 12-09 22:19:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.21, Accepted throughput: 299.93 tokens/s, Drafted throughput: 742.32 tokens/s, Accepted: 3000 tokens, Drafted: 7425 tokens, Per-position acceptance rate: 0.633, 0.378, 0.202, Avg Draft acceptance rate: 40.4%
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43918 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43962 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43966 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43992 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44022 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44050 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44068 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44084 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44100 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:19:20 [loggers.py:335] Engine 000: Avg prompt throughput: 910.7 tokens/s, Avg generation throughput: 537.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%
+(APIServer pid=18561) INFO 12-09 22:19:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.20, Accepted throughput: 293.81 tokens/s, Drafted throughput: 736.28 tokens/s, Accepted: 2939 tokens, Drafted: 7365 tokens, Per-position acceptance rate: 0.620, 0.384, 0.193, Avg Draft acceptance rate: 39.9%
+INFO:     127.0.0.1:44110 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34092 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34106 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34160 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34274 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34330 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34408 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34460 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34488 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34508 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:19:30 [loggers.py:335] Engine 000: Avg prompt throughput: 672.7 tokens/s, Avg generation throughput: 373.0 tokens/s, Running: 11 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.9%
+(APIServer pid=18561) INFO 12-09 22:19:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.23, Accepted throughput: 205.65 tokens/s, Drafted throughput: 503.28 tokens/s, Accepted: 2057 tokens, Drafted: 5034 tokens, Per-position acceptance rate: 0.629, 0.388, 0.209, Avg Draft acceptance rate: 40.9%
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34538 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54844 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54856 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54876 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54908 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54962 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55022 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55066 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55120 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:19:40 [loggers.py:335] Engine 000: Avg prompt throughput: 467.1 tokens/s, Avg generation throughput: 428.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.1%
+(APIServer pid=18561) INFO 12-09 22:19:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.24, Accepted throughput: 237.58 tokens/s, Drafted throughput: 575.36 tokens/s, Accepted: 2376 tokens, Drafted: 5754 tokens, Per-position acceptance rate: 0.633, 0.394, 0.212, Avg Draft acceptance rate: 41.3%
+INFO:     127.0.0.1:57950 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55172 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42498 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42518 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42542 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42600 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42622 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42644 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42676 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42752 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42762 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42804 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:19:50 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=18561) INFO 12-09 22:19:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.00, Accepted throughput: 0.40 tokens/s, Drafted throughput: 1.20 tokens/s, Accepted: 4 tokens, Drafted: 12 tokens, Per-position acceptance rate: 0.500, 0.250, 0.250, Avg Draft acceptance rate: 33.3%
+INFO:     127.0.0.1:42852 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35038 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35090 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35134 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35138 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35162 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35268 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35394 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35450 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35472 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:20:00 [loggers.py:335] Engine 000: Avg prompt throughput: 551.8 tokens/s, Avg generation throughput: 135.1 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.6%
+(APIServer pid=18561) INFO 12-09 22:20:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.23, Accepted throughput: 74.17 tokens/s, Drafted throughput: 180.53 tokens/s, Accepted: 742 tokens, Drafted: 1806 tokens, Per-position acceptance rate: 0.588, 0.407, 0.238, Avg Draft acceptance rate: 41.1%
+INFO:     127.0.0.1:35192 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35506 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57022 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57142 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57218 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57290 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57348 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57376 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57402 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57434 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57470 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:20:10 [loggers.py:335] Engine 000: Avg prompt throughput: 1216.9 tokens/s, Avg generation throughput: 742.6 tokens/s, Running: 19 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.2%
+(APIServer pid=18561) INFO 12-09 22:20:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.25, Accepted throughput: 413.57 tokens/s, Drafted throughput: 991.86 tokens/s, Accepted: 4138 tokens, Drafted: 9924 tokens, Per-position acceptance rate: 0.637, 0.393, 0.221, Avg Draft acceptance rate: 41.7%
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40820 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40846 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40896 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40938 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40958 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41042 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41054 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41120 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41158 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:20:20 [loggers.py:335] Engine 000: Avg prompt throughput: 1105.0 tokens/s, Avg generation throughput: 929.1 tokens/s, Running: 10 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.4%
+(APIServer pid=18561) INFO 12-09 22:20:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.18, Accepted throughput: 503.13 tokens/s, Drafted throughput: 1283.61 tokens/s, Accepted: 5034 tokens, Drafted: 12843 tokens, Per-position acceptance rate: 0.616, 0.373, 0.187, Avg Draft acceptance rate: 39.2%
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41214 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55756 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55792 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55808 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55852 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55894 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55920 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55992 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56016 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56032 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:20:30 [loggers.py:335] Engine 000: Avg prompt throughput: 1210.2 tokens/s, Avg generation throughput: 678.9 tokens/s, Running: 22 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.4%
+(APIServer pid=18561) INFO 12-09 22:20:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.20, Accepted throughput: 369.56 tokens/s, Drafted throughput: 927.00 tokens/s, Accepted: 3698 tokens, Drafted: 9276 tokens, Per-position acceptance rate: 0.625, 0.372, 0.199, Avg Draft acceptance rate: 39.9%
+INFO:     127.0.0.1:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56064 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37394 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37408 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37446 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37480 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37492 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37530 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37550 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37572 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37586 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:20:40 [loggers.py:335] Engine 000: Avg prompt throughput: 1534.4 tokens/s, Avg generation throughput: 905.8 tokens/s, Running: 26 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.6%
+(APIServer pid=18561) INFO 12-09 22:20:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.24, Accepted throughput: 501.39 tokens/s, Drafted throughput: 1216.77 tokens/s, Accepted: 5019 tokens, Drafted: 12180 tokens, Per-position acceptance rate: 0.637, 0.389, 0.211, Avg Draft acceptance rate: 41.2%
+INFO:     127.0.0.1:57056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37592 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44456 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44476 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44504 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44526 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44560 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44588 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44600 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44614 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:20:50 [loggers.py:335] Engine 000: Avg prompt throughput: 968.6 tokens/s, Avg generation throughput: 869.2 tokens/s, Running: 14 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.2%
+(APIServer pid=18561) INFO 12-09 22:20:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.20, Accepted throughput: 475.74 tokens/s, Drafted throughput: 1187.56 tokens/s, Accepted: 4758 tokens, Drafted: 11877 tokens, Per-position acceptance rate: 0.626, 0.380, 0.195, Avg Draft acceptance rate: 40.1%
+INFO:     127.0.0.1:44644 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60268 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60300 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60368 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60406 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60460 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60466 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60506 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60536 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:21:00 [loggers.py:335] Engine 000: Avg prompt throughput: 918.6 tokens/s, Avg generation throughput: 627.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=18561) INFO 12-09 22:21:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.23, Accepted throughput: 346.95 tokens/s, Drafted throughput: 847.08 tokens/s, Accepted: 3470 tokens, Drafted: 8472 tokens, Per-position acceptance rate: 0.633, 0.391, 0.204, Avg Draft acceptance rate: 41.0%
+INFO:     127.0.0.1:60598 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57802 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57818 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=18561) INFO 12-09 22:21:01 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=18561) INFO 12-09 22:21:01 [launcher.py:272] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=18561) INFO 12-09 22:21:01 [core_client.py:792] [shutdown] MPClient: start timeout=0s
+(APIServer pid=18561) INFO 12-09 22:21:01 [core_client.py:794] [shutdown] MPClient: stopping engine manager
+(APIServer pid=18561) INFO 12-09 22:21:01 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=18561) WARNING 12-09 22:21:01 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=18561) WARNING 12-09 22:21:01 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 18809
+(EngineCore pid=18809) INFO 12-09 22:21:01 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=18809) INFO 12-09 22:21:01 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(APIServer pid=18561) INFO 12-09 22:21:01 [core_client.py:796] [shutdown] MPClient: engine manager stopped
+(APIServer pid=18561) INFO 12-09 22:21:01 [core_client.py:797] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=18561) INFO 12-09 22:21:01 [core_client.py:799] [shutdown] MPClient: complete
+(APIServer pid=18561) INFO 12-09 22:21:01 [launcher.py:281] [shutdown] API server: engine client stopped
+(APIServer pid=18561) INFO 12-09 22:21:01 [launcher.py:284] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=18561) INFO 12-09 22:21:01 [launcher.py:306] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

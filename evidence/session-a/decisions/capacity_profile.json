@@ -1,0 +1,12 @@
+{
+  "capacity": 5.164938873837606,
+  "rates": {
+    "heavy": "4.4",
+    "light": "1.0",
+    "moderate": "2.6"
+  },
+  "result_file": "/workspace/results/controlled/profile/profile_capacity_off_c064_s0.json",
+  "sha256": "f7cea526c017f7e1cf398d244a8ebaceea18fc562020bdcc3c1765ba5dc159f2",
+  "step": "capacity",
+  "workload": "profile"
+}

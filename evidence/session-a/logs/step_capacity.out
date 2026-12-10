@@ -1,0 +1,12 @@
+nohup: ignoring input
+== capacity profile ==
+  Session clock: 11 min used, about $0.12 of GPU time at list price (the RunPod console shows the real bill).
+Starting server profile_capacity_off (off).
+  Session clock: 11 min used, about $0.12 of GPU time at list price (the RunPod console shows the real bill).
+  Starting server 'profile_capacity_off'. Log: /workspace/logs/server_profile_capacity_off.log
+  Server 'profile_capacity_off' is up after about 95 seconds.
+  Session clock: 13 min used, about $0.13 of GPU time at list price (the RunPod console shows the real bill).
+Run profile_capacity_off_c064_s0 (c064, seed 0).
+Stopping server profile_capacity_off.
+Saved capacity_profile.json (sha256 e1d5bbe5ecb2838b531060819fe0482126b53996e02e747097c710ee95d19126).
+Done.

@@ -1,0 +1,65 @@
+W1209 21:43:49.372000 10806 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 21:43:49.373000 10806 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 21:43:49.374000 10806 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7fa64b5763e0>, trust_remote_code=False, seed=0, num_prompts=240, dataset_name='spec_bench', no_stream=False, dataset_path='/workspace/data/workloads/profile_seed0.jsonl', no_oversample=True, skip_chat_template=True, enable_multimodal_chat=False, disable_shuffle=True, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai-chat', base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', header=None, max_concurrency=None, model='Qwen/Qwen3-8B', input_len=None, output_len=256, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=4.4, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=True, num_warmups=8, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=None, result_dir='/workspace/results/controlled/profile', result_filename='profile_measured_k1_s0_heavy.json', ignore_eos=False, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,95,99', goodput=['ttft:1000', 'tpot:50'], request_id_prefix='bench-13b63df4-', top_p=None, top_k=None, min_p=None, temperature=0.0, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body={'chat_template_kwargs': {'enable_thinking': False}}, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1337.98it/s]
+(MainProcess pid=10806) INFO 12-09 21:43:59 [datasets.py:310] Skipping oversampling. Total samples: 240.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Warming up with 8 requests...
+Warmup run completed.
+Starting main benchmark run...
+Traffic request rate: 4.4
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     240       
+Failed requests:                         0         
+Request rate configured (RPS):           4.40      
+Benchmark duration (s):                  60.78     
+Total input tokens:                      69580     
+Total generated tokens:                  47182     
+Request throughput (req/s):              3.95      
+Request goodput (req/s):                 3.93      
+Output token throughput (tok/s):         776.30    
+Peak output token throughput (tok/s):    760.00    
+Peak concurrent requests:                48.00     
+Total token throughput (tok/s):          1921.12   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          201.20    
+Median TTFT (ms):                        179.23    
+P50 TTFT (ms):                           179.23    
+P90 TTFT (ms):                           328.26    
+P95 TTFT (ms):                           354.65    
+P99 TTFT (ms):                           459.25    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          31.97     
+Median TPOT (ms):                        31.81     
+P50 TPOT (ms):                           31.81     
+P90 TPOT (ms):                           36.79     
+P95 TPOT (ms):                           38.09     
+P99 TPOT (ms):                           40.64     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           51.85     
+Median ITL (ms):                         45.16     
+P50 ITL (ms):                            45.16     
+P90 ITL (ms):                            63.35     
+P95 ITL (ms):                            97.30     
+P99 ITL (ms):                            191.35    
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          6395.10   
+Median E2EL (ms):                        6932.10   
+P50 E2EL (ms):                           6932.10   
+P90 E2EL (ms):                           9126.77   
+P95 E2EL (ms):                           9268.74   
+P99 E2EL (ms):                           9788.68   
+---------------Speculative Decoding---------------
+Acceptance rate (%):                     64.16     
+Acceptance length:                       1.64      
+Drafts:                                  28672     
+Draft tokens:                            28672     
+Accepted tokens:                         18395     
+Per-position acceptance (%):
+  Position 0:                            64.16     
+==================================================

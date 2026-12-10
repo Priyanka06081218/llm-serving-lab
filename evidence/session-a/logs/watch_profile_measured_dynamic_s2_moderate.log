@@ -1,0 +1,4 @@
+samples: 112 (saved to /workspace/logs/running_profile_measured_dynamic_s2_moderate.csv)
+running requests: min 0, mean 8.8, max 20
+running requests while busy (samples with at least one running): mean 10.1 over 97 samples
+waiting requests: min 0, mean 0.0, max 0

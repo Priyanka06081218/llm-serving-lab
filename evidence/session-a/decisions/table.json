@@ -1,0 +1,149 @@
+{
+  "choices_in_level_order": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1
+  ],
+  "levels": [
+    {
+      "chosen_k": 3,
+      "concurrency": 1,
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k1_c001_s0.json",
+          "sha256": "7886a349b22e39e417d3e276fb5a68c3cfdd4adc4812a9e472c84e39d6d9ad22"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k3_c001_s0.json",
+          "sha256": "8b7db611953bdf7021db7037a0deff396f3c8e37fa49d062095523e1c525582b"
+        }
+      },
+      "median_tpot_ms_k1": 19.117935673371175,
+      "median_tpot_ms_k3": 15.753007992304914,
+      "ratio_k3_over_k1": 0.823991055386112
+    },
+    {
+      "chosen_k": 3,
+      "concurrency": 2,
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k1_c002_s0.json",
+          "sha256": "ea9eda229593d8e1a4145ae96ed8f783d2ff17a96168f45c6eb9eea756c4c729"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k3_c002_s0.json",
+          "sha256": "9ee80b3fe755913e13f493c74b59ce3be39311c3680d989769454ea8887ee27f"
+        }
+      },
+      "median_tpot_ms_k1": 19.402588117188778,
+      "median_tpot_ms_k3": 16.038051253326667,
+      "ratio_k3_over_k1": 0.8265933985950327
+    },
+    {
+      "chosen_k": 3,
+      "concurrency": 4,
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k1_c004_s0.json",
+          "sha256": "468167218222f21f481fd62acf16238ea84d88709d847dab230655c503daa172"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k3_c004_s0.json",
+          "sha256": "dea7400cb2fcd60856eb6f5e883576aaf2d1b99d4b778a72c732153e3f67f5c6"
+        }
+      },
+      "median_tpot_ms_k1": 20.88466910006223,
+      "median_tpot_ms_k3": 17.28746001931305,
+      "ratio_k3_over_k1": 0.8277583875753883
+    },
+    {
+      "chosen_k": 3,
+      "concurrency": 8,
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k1_c008_s0.json",
+          "sha256": "b3c41b63f671789c0f9ac9282381ae4b1d881c6fc5ca769bd828d860fab70f2d"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k3_c008_s0.json",
+          "sha256": "ad349f5d6ac9d0423b2fa2337d56c64d1d93c873c18dc96510d3387a1c6e18da"
+        }
+      },
+      "median_tpot_ms_k1": 22.564676748696076,
+      "median_tpot_ms_k3": 19.330142283552828,
+      "ratio_k3_over_k1": 0.8566549611516079
+    },
+    {
+      "chosen_k": 3,
+      "concurrency": 16,
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k1_c016_s0.json",
+          "sha256": "b6cc0edbae7d64fb5859acdbc0945c1571a46a0f0628063b4d3ffc16c7689cd3"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k3_c016_s0.json",
+          "sha256": "adcc1004d4bb26c99fe0ea3906f19f069f4236b90cafc08e75a06349b8f99c48"
+        }
+      },
+      "median_tpot_ms_k1": 25.840251444917904,
+      "median_tpot_ms_k3": 21.848388638724234,
+      "ratio_k3_over_k1": 0.8455176485142615
+    },
+    {
+      "chosen_k": 3,
+      "concurrency": 32,
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k1_c032_s0.json",
+          "sha256": "00111a4499e6ebddb535e5daea1ee640b6f940de484559778f4412e97700551a"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k3_c032_s0.json",
+          "sha256": "957c40dc9e4d49266f6685e31c826b5dd89e67915332a906b8f19d48065926da"
+        }
+      },
+      "median_tpot_ms_k1": 32.489840176598484,
+      "median_tpot_ms_k3": 28.645802207974434,
+      "ratio_k3_over_k1": 0.8816849221870656
+    },
+    {
+      "chosen_k": 1,
+      "concurrency": 64,
+      "files": {
+        "k1": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k1_c064_s0.json",
+          "sha256": "61903f216fb2d39a4e54d10c2ceecc1da48590ccf57d7272650e480b6fd66dc8"
+        },
+        "k3": {
+          "name": "/workspace/results/controlled/profile/profile_sweep_k3_c064_s0.json",
+          "sha256": "a4009c2d56024a494243be4ea896dc436a3645a3c1e3ae4af24f7e8b0053e927"
+        }
+      },
+      "median_tpot_ms_k1": 50.485809999338215,
+      "median_tpot_ms_k3": 48.90521428246489,
+      "ratio_k3_over_k1": 0.9686922777530153
+    }
+  ],
+  "noisy": false,
+  "num_speculative_tokens": 3,
+  "rule": "docs/experiment-design.md section 6: K=3 if median TPOT(K=3)/median TPOT(K=1) < 0.95, else K=1; boundaries at floor(sqrt(a*b)); ranges 1 to 64",
+  "step": "dynamic_sd_table",
+  "table": [
+    [
+      1,
+      45,
+      3
+    ],
+    [
+      46,
+      64,
+      1
+    ]
+  ],
+  "warning": null
+}
