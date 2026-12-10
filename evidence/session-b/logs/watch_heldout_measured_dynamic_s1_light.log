@@ -1,0 +1,4 @@
+samples: 199 (saved to /workspace/logs/running_heldout_measured_dynamic_s1_light.csv)
+running requests: min 0, mean 2.8, max 8
+running requests while busy (samples with at least one running): mean 3.3 over 172 samples
+waiting requests: min 0, mean 0.0, max 0

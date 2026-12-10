@@ -1,0 +1,4 @@
+samples: 97 (saved to /workspace/logs/running_heldout_measured_off_s1_moderate.csv)
+running requests: min 0, mean 12.9, max 28
+running requests while busy (samples with at least one running): mean 14.8 over 84 samples
+waiting requests: min 0, mean 0.0, max 0

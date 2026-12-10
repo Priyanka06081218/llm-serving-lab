@@ -1,0 +1,4 @@
+samples: 51 (saved to /workspace/logs/running_heldout_capacity_off_c064_s0.csv)
+running requests: min 0, mean 38.5, max 64
+running requests while busy (samples with at least one running): mean 51.6 over 38 samples
+waiting requests: min 0, mean 1.0, max 27

@@ -1,0 +1,12 @@
+{
+  "capacity": 6.344185251149556,
+  "rates": {
+    "heavy": "5.4",
+    "light": "1.3",
+    "moderate": "3.2"
+  },
+  "result_file": "/workspace/results/controlled/heldout/heldout_capacity_off_c064_s0.json",
+  "sha256": "8277e9040991430f01ebe2c1c89a22a307e0288475fc0d944a8880dafde4cff5",
+  "step": "capacity",
+  "workload": "heldout"
+}
