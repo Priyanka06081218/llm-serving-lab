@@ -1,6 +1,23 @@
 # LLM Serving Lab
 
-**Status: In progress. Setup, a smoke test, a first validation session and the V2 gate are done. The benchmark harness is next. No experiment results yet.**
+**When does vLLM's Dynamic Speculative Decoding help, make no difference, or hurt?** A controlled benchmark on one NVIDIA A40 with Qwen3-8B and its EAGLE-3 speculator, vLLM 0.33.0. The rules were fixed before the runs; every raw file and checksum is in this repo.
+
+**Status: benchmark done (December 2026).** Results in [F-006](FINDINGS.md), raw evidence in [`evidence/session-b/`](evidence/session-b/).
+
+## The result in 60 seconds
+
+![Median TPOT and TTFT by offered load for no speculation, static K=1, static K=3 and Dynamic SD, held-out workload](docs/heldout_latency.png)
+
+On the held-out workload (rag, math reasoning, translation: task types the Dynamic SD settings were not tuned on), at three loads with three seeds each:
+
+- **Dynamic SD nearly halves the time per output token.** Against no speculation, it cut median TPOT by 46 to 48%.
+- **But the first token comes later.** Median TTFT went up 7 to 13% in every seed. That is past the 5% line fixed before the runs, so the verdict against no speculation is **HURTS** at all three loads. In absolute terms, at light load the first token took about 119 ms instead of 105 to 108 ms, while the whole response finished in about 2.5 s instead of 4.6 to 5.0 s.
+- **Dynamic SD showed no clear difference from static K=3.** The load never reached the table's switch point (46 scheduled requests; at most 41 were in flight), so the policy never switched speculative depth. **Every recorded draft used K=3, so these results say nothing for or against the benefit of adapting K.**
+- **36 of 36 measured runs, 8,640 requests, none failed.** That came after finding and fixing a keep-alive mismatch between vLLM's benchmark client and server, which had broken the first attempt ([F-007](FINDINGS.md)).
+
+**Limits.** One GPU type, one model and speculator pair, at most 256 output tokens per request, loads up to 85% of the measured no-speculation throughput, three seeds. The profile workload (Session A) gave the same verdicts in-sample.
+
+More: [experiment design](docs/experiment-design.md) · [F-006 results](FINDINGS.md) · [F-007 keep-alive](FINDINGS.md) · [Session B evidence](evidence/session-b/) · regenerate the chart with `python scripts/make_chart.py`
 
 ## What am I trying to find out?
 
