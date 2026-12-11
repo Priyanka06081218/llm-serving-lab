@@ -29,117 +29,107 @@ Dynamic Speculative Decoding (Dynamic SD) in vLLM tries to handle this by changi
 
 In this project, I want to understand how well that approach works under different serving conditions. When does it help, when does it make little difference, and when can it actually hurt performance?
 
-## How I'll test it
+## How I tested it
 
-The plan is to run controlled experiments and compare the results rather than assume one configuration is always better.
+I ran a controlled experiment and compared the arms, rather than assuming one configuration is always better. The full rules are in [`docs/experiment-design.md`](docs/experiment-design.md), committed before any measured run.
 
-- **Serving engine:** vLLM, running on a single GPU.
-- **Model:** Qwen3-8B with an EAGLE-3 draft model. A smoke test ran this pair once on one A40, so it works, but that alone does not make it the right choice for the full experiments.
-- **Configurations:** Standard generation without speculation, fixed K=1, fixed K=3, and Dynamic SD.
-- **Workloads:** One workload to build the Dynamic SD lookup table and another held-out workload to test how well it generalizes.
-- **Traffic:** Controlled request arrival rates using `vllm bench serve`, including Poisson arrivals.
-- **Metrics:** Time to first token (TTFT), time per output token, end-to-end latency, throughput, goodput under a latency target, GPU memory usage (how to measure it over time is not decided yet), and speculative-token acceptance rate.
+- **Serving engine:** vLLM 0.33.0 with Model Runner V2, on one NVIDIA A40.
+- **Model:** `Qwen/Qwen3-8B` with the EAGLE-3 draft model `RedHatAI/Qwen3-8B-speculator.eagle3`.
+- **Arms:** no speculation, static K=1, static K=3, and Dynamic SD.
+- **Workloads (Spec-Bench):** a profile workload (summarization and qa, plus eight small MT-bench categories such as coding and math) to build the Dynamic SD table and pick the best static K, and a held-out workload (rag, math_reasoning, translation) to test them. 240 prompts each.
+- **Traffic:** open-loop Poisson arrivals with `vllm bench serve`, at 20%, 50% and 85% of the no-speculation throughput measured at 64 concurrent requests.
+- **Metrics:** median time per output token (TPOT) decides the verdict, median time to first token (TTFT) is a guard, goodput and end-to-end latency are reported but not judged, and the server's draft counters show which K was used.
 
 ### Keeping the comparison fair
 
-Before evaluating Dynamic SD, I'll define the comparison rules and record them in the lab notebook.
+- The table and the best static K were chosen on the profile workload only (Session A). Session B read them unchanged from the committed `evidence/session-a/` and checked them against its checksums before running.
+- Dynamic SD was compared against the best static K, not only against no speculation.
+- What counts as helping or hurting was fixed before the runs. Dynamic SD HELPS only if its TPOT is more than 5% better in all three seeds and its TTFT is no more than 5% worse in any of them. It HURTS if its TPOT, or its TTFT, is more than 5% worse in all three seeds. Anything else is NO CLEAR DIFFERENCE. On the held-out workload, a result that straddles the line gets two more seeds. A run with failed requests is not judged.
+- Every arm got a fresh server for each seed, and the arm order changed by seed.
+- Software versions, model revisions, every command and the raw results are saved with checksums.
 
-- Build the lookup table using one workload, then evaluate it on a separate workload.
-- Compare Dynamic SD against the best fixed configuration tested, rather than an idealized best-case setting.
-- Define what counts as a performance regression before looking at the results, while accounting for measurement variability.
-- Record the exact software versions, model revisions, configurations, and experiment outputs so the results can be reproduced.
+The goal wasn't to prove that Dynamic SD is faster. It was to find out where it works, where it doesn't, and why.
 
-The goal isn't to prove that Dynamic SD is faster. It's to find out where it works well, where it doesn't, and why.
-
-## Current progress
+## Progress
 
 | Stage | Status |
 |---|---|
-| Set up the repo and start the `FINDINGS.md` notebook | Done. Entries get added as I verify things |
-| Read how vLLM picks K for Dynamic SD | Code reading done (F-003). The runtime check at concurrency 32 confirmed the prediction (F-003, result) |
-| GPU feasibility test | Done on one A40 (F-001, F-002) |
-| Validation session: scripts, baseline capacity, static K=3, F-003 test | Done (F-005). Single runs, so no conclusions about Dynamic SD yet. Raw files and checksums in [`evidence/session1/`](evidence/session1/) |
-| Benchmark harness | Not started |
-| Experiments and analysis | Not started |
+| Lab notebook ([`FINDINGS.md`](FINDINGS.md)) | Ongoing. F-001 to F-007 |
+| How vLLM picks K for Dynamic SD | Code reading and a runtime check (F-003) |
+| GPU feasibility and first validation session | Done (F-001, F-002, F-005). Evidence in [`evidence/session1/`](evidence/session1/) |
+| Model Runner V2 check | Passed on the A40, 30 Nov 2026. Evidence in [`evidence/gate-v2/`](evidence/gate-v2/) |
+| Experiment design and benchmark harness | Done, with CPU tests. [`docs/experiment-design.md`](docs/experiment-design.md) |
+| Session A, attempt 1 | Stopped by its own rule after connection failures (F-007). Kept as diagnostic evidence only: [`evidence/session-a-attempt1/`](evidence/session-a-attempt1/) |
+| Keep-alive fix | Reproduced on a CPU and fixed (F-007). [`tools/keepalive_repro/`](tools/keepalive_repro/) |
+| Session A (profile workload) | Done, 9 Dec 2026. [`evidence/session-a/`](evidence/session-a/) |
+| Session B (held-out workload) | Done, 10 Dec 2026. [`evidence/session-b/`](evidence/session-b/). Results in F-006 |
+| Chart | Done. [`docs/heldout_latency.png`](docs/heldout_latency.png), made by `scripts/make_chart.py` |
+| Short technical write-up | In progress |
 
 ## What is in this repo
 
 | Path | What it does |
 |---|---|
 | [`FINDINGS.md`](FINDINGS.md) | The lab notebook. Each entry says what was found, how it was checked and what is still open |
-| [`configs/experiment.yaml`](configs/experiment.yaml) | The planned experiment settings. The harness that will read it is not written yet |
-| [`scripts/setup.sh`](scripts/setup.sh) | Prepares a fresh GPU pod: installs vLLM 0.33.0 with its benchmark extra, downloads the dataset (checked by checksum) and both models, and records the machine and versions |
-| [`scripts/lib.sh`](scripts/lib.sh) | Shared shell helpers: start and stop the server, run one benchmark, keep a log of every command, and refuse new work after the session time limit |
-| [`scripts/validate_gpu.sh`](scripts/validate_gpu.sh) | The steps of the first GPU session, run one at a time |
-| [`scripts/v2_gate.sh`](scripts/v2_gate.sh) | The short check before the controlled benchmark: starts the four arms on Model Runner V2 and prints PASS, HOLD or FAIL for ten checks. Run on the A40 on 30 Nov 2026: all ten checks passed |
-| [`scripts/gate_report.py`](scripts/gate_report.py) | Reads the evidence the gate saved and prints those verdicts. Has CPU tests |
-| [`scripts/metrics_tool.py`](scripts/metrics_tool.py) | Reads the server's `/metrics` page: speculative-decoding counters, and the running and waiting request counts |
+| [`docs/experiment-design.md`](docs/experiment-design.md) | The rules of the experiment, fixed before the runs, with dated changes at the end |
+| [`configs/experiment.yaml`](configs/experiment.yaml) | The experiment settings in one file. Tests check that the scripts use the same values |
+| [`configs/prompt_files.sha256`](configs/prompt_files.sha256) | Checksums of the per-seed prompt files, so every pod builds the same prompts |
+| [`scripts/run_session.py`](scripts/run_session.py) | Runs Session A or B on the pod, step by step: preflight, capacity, sweep, table, measured runs, best K, verdicts, escalation, packing |
+| [`scripts/bench_plan.py`](scripts/bench_plan.py) | Plans the exact server and benchmark commands and their order. Runs nothing |
+| [`scripts/select_policy.py`](scripts/select_policy.py) | Builds the Dynamic SD table and picks the best static K from Session A's runs |
+| [`scripts/verdicts.py`](scripts/verdicts.py) | Applies the verdict rules: HELPS, HURTS, NO CLEAR DIFFERENCE, or more seeds needed |
+| [`scripts/make_prompt_files.py`](scripts/make_prompt_files.py) | Builds the per-seed prompt files from the pinned dataset and checks their checksums |
+| [`scripts/make_chart.py`](scripts/make_chart.py) | Draws the held-out latency chart from the committed Session B evidence |
+| [`scripts/setup.sh`](scripts/setup.sh) | Prepares a fresh pod: vLLM 0.33.0 with its benchmark extra, the dataset (checked by checksum), both models, and a record of the machine |
+| [`scripts/lib.sh`](scripts/lib.sh) | Shared shell helpers: start and stop servers (keep-alive 75 s, F-007), run one benchmark, log every command, and refuse new work after the session time limit |
+| [`scripts/metrics_tool.py`](scripts/metrics_tool.py) | Reads the server's `/metrics` page: draft counters, and running and waiting requests |
 | [`scripts/summarize_bench.py`](scripts/summarize_bench.py) | Turns benchmark result files into one table, and checks whether two runs gave the same text |
-| [`scripts/chat_check.py`](scripts/chat_check.py) | Checks that the server applies the chat template exactly once |
-| [`scripts/check_prompt_lengths.py`](scripts/check_prompt_lengths.py) | Counts prompt tokens per category, on a laptop (F-004) |
-| [`tests/`](tests/) | Checks for the Python tools and the command log. They run on a laptop |
-| [`evidence/session1/`](evidence/session1/) | Raw files from the first GPU session, with checksums |
-| [`evidence/gate-v2/`](evidence/gate-v2/) | Raw files from the V2 gate run on the A40, with checksums and a README |
-| [`docs/`](docs/) | Smoke test notes, the prompt length output and the V2 gate checklist |
+| [`scripts/v2_gate.sh`](scripts/v2_gate.sh), [`scripts/gate_report.py`](scripts/gate_report.py) | The Model Runner V2 check run before the benchmark, and its report |
+| [`scripts/validate_gpu.sh`](scripts/validate_gpu.sh), [`scripts/chat_check.py`](scripts/chat_check.py), [`scripts/check_prompt_lengths.py`](scripts/check_prompt_lengths.py) | Tools from the first validation session (F-004, F-005) |
+| [`tools/keepalive_repro/`](tools/keepalive_repro/) | Reproduces the keep-alive failures on a CPU, without vLLM (F-007) |
+| [`tests/`](tests/) | CPU tests for the scripts. No GPU or model download needed |
+| [`evidence/`](evidence/) | Raw files with checksums: `session1`, `gate-v2`, `session-a-attempt1`, `session-a`, `session-b`. Each later folder has a README |
+| [`docs/`](docs/) | The experiment design, the chart, the V2 gate checklist, smoke test notes and prompt lengths |
 
 ## Running a GPU session
 
-This needs a RunPod pod with one A40 and a 100 GB container disk. The container disk is erased when the pod stops, so the results must be downloaded before the pod is stopped.
+This needs a RunPod pod with one A40 and a 100 GB container disk. The container disk is erased when the pod is terminated, so download the results first.
 
-In the pod's terminal, type one line at a time:
+In the pod's terminal:
 
 ```
 cd /workspace
 git clone https://github.com/Priyanka06081218/llm-serving-lab.git
 cd llm-serving-lab
 bash scripts/setup.sh
+source /workspace/vllm-env/bin/activate
+nohup python scripts/run_session.py session a > /workspace/logs/session_a.log 2>&1 &
+tail -f /workspace/logs/session_a.log
 ```
 
-Setup took about 5 minutes in session 1. The V2 gate (`bash scripts/v2_gate.sh`, described in `docs/v2-gate-checklist.md`) passed on the A40 on 30 Nov 2026. Its raw files are in `evidence/gate-v2/`. Run the steps one at a time, and read each result before the next one. Run `bash scripts/validate_gpu.sh` with no step name to see the list. Every command a step runs is saved in `/workspace/logs/commands.log`, and the scripts refuse to start new work 3 hours after setup began. Every server starts with prefix caching off, a 2048-token budget and Model Runner V2, so all arms are treated the same. Session 1 ran with caching on and Model Runner V1. `LAB_PREFIX_CACHING=on` and `LAB_RUNNER=v1` bring that back. Model Runner V2 has now run all four arms on the A40 in the gate.
+`nohup … &` keeps the session running after the browser or laptop closes; Ctrl-C only stops `tail`. Session A took about 2.6 hours on the A40 and Session B about 1.5 hours, plus about 15 minutes of setup.
 
-Before stopping the pod, stop the server and pack the results:
+Session B (`session b`) needs Session A's evidence committed first: its preflight checks that the repo is clean and that `evidence/session-a/` matches its checksums, and stops if not. Each step can also be run on its own, for example `python scripts/run_session.py capacity heldout`; the list is at the top of `scripts/run_session.py`. The scripts refuse new runs 3 hours after the session clock starts. That is a time limit, not a spending limit: the budget is checked by hand in the RunPod console.
 
-```
-bash scripts/validate_gpu.sh stop
-cd /workspace && tar czf session.tgz logs results && sha256sum session.tgz && ls -lh session.tgz
-```
-
-Download `session.tgz` through JupyterLab. In session 1 no link for it could be found on the Connect tab, but it was running: open `https://<pod-id>-8888.proxy.runpod.net/` (the terminal's address with 8888 in place of its port), go to the `workspace` folder, right-click the file and choose Download. If it asks for a token, `ps aux | grep -o 'token=[^ ]*'` on the pod prints it. On the Mac, `shasum -a 256 session.tgz` must print the same checksum as the pod did. Only then terminate the pod.
+At the end the log prints the archive name and its SHA-256. Download it through JupyterLab: `echo "https://${RUNPOD_POD_ID}-8888.proxy.runpod.net/"` prints the address, and `ps aux | grep -o 'token=[^ ]*'` prints the token if it asks. On the Mac, `shasum -a 256` must print the same checksum. Only then terminate the pod (terminate, not stop).
 
 ## Reading the results
 
-Each benchmark run writes `results/validate/NAME.json` (vLLM's result format, with per-request details) and its console output to `logs/bench_NAME.log`.
+Start with the README in each evidence folder. It gives the verdicts, the numbers behind them and how to check the files. Inside each folder:
 
-`python scripts/summarize_bench.py FILE ...` prints one row per run:
+- `decisions/` holds what the session decided: capacity and rates, the Dynamic SD table, the best static K, and the verdicts with every run's medians.
+- `results/controlled/<workload>/` holds vLLM's own result file for every run, with per-request details.
+- `logs/` holds every command, each server's log, the draft counters per run and the machine details.
 
-| Column | Meaning |
-|---|---|
-| ok, fail | Requests that finished, and requests that failed |
-| req/s, tok/s | Requests finished per second, and output tokens per second |
-| TTFT50, TTFT99 | Time to first token in ms, median and 99th percentile (vLLM's numbers) |
-| TPOT50, TPOT99 | Time per output token after the first, in ms (vLLM's numbers). Checking vLLM's exact formula under speculation is still an open item |
-| len50, len95, max | Output length in tokens: median, 95th percentile and longest |
-| cap% | Share of outputs that reached the output limit (256 tokens) |
-
-`python scripts/summarize_bench.py --compare A.json B.json` counts how many prompts got identical text in two runs. At temperature 0, batching alone changed about half of the texts in session 1 (F-005), so a mismatch is not proof of a problem.
-
-`python scripts/metrics_tool.py delta BEFORE.json AFTER.json` gives draft tokens per draft and the acceptance rate between two counter snapshots.
-
-One run is not a result. FINDINGS says for each number what it shows and what it does not.
-
-## Keeping track of findings
-
-I'll document the investigation in [`FINDINGS.md`](FINDINGS.md). Each entry will separate what I've verified from what I suspect, what I tested, what happened, and what needs to be checked again upstream.
-
-This is an ongoing experiment, so I'll update the README as the implementation and results develop.
+`python scripts/summarize_bench.py FILE ...` prints one table from result files, and `python scripts/make_chart.py` redraws the chart from the committed evidence.
 
 ## Checking the code
 
-The helper scripts have tests that run on a laptop, with no GPU and no model download:
+The scripts have tests that run on a laptop, with no GPU and no model download:
 
 ```
 pip install -r requirements-dev.txt
 python -m pytest tests
 ```
 
-GitHub runs the same tests, plus shell and lint checks and the evidence checksums, on every push (`.github/workflows/checks.yml`). Anything that needs a GPU is run by hand, one step at a time, with `scripts/validate_gpu.sh`.
+GitHub runs the same tests, plus shell and lint checks and the session 1 evidence checksums, on every push (`.github/workflows/checks.yml`). The later evidence folders are checked by hand with `shasum -a 256 -c SHA256SUMS` inside each folder.
