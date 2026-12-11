@@ -14,17 +14,19 @@ vLLM's Dynamic SD picks K at every step from a hand-written table, keyed by the 
 
 The full design is in [`experiment-design.md`](experiment-design.md), committed before any measured run. In short:
 
-- **Setup.** One A40 (46 GB), vLLM 0.33.0 with Model Runner V2, `Qwen/Qwen3-8B` and `RedHatAI/Qwen3-8B-speculator.eagle3`, at most 256 output tokens, temperature 0. Every arm had the same server settings: prefix caching off, a 2048-token step budget, at most 64 running requests, and server keep-alive 75 s (section 4). A check before the benchmark confirmed that all four arms ran Model Runner V2 with the same CUDA graph mode.
+- **Setup.** One A40 (48 GB), vLLM 0.33.0 with Model Runner V2, `Qwen/Qwen3-8B` and `RedHatAI/Qwen3-8B-speculator.eagle3`, at most 256 output tokens, temperature 0. Every arm had the same server settings: prefix caching off, a 2048-token step budget, at most 64 running requests, and server keep-alive 75 s (section 4). A check before the benchmark confirmed that all four arms ran Model Runner V2 with the same CUDA graph mode.
 - **Arms.** No speculation, static K=1, static K=3, and Dynamic SD.
 - **Two workloads from Spec-Bench, 240 prompts each.** Profile: summarization and qa plus eight small MT-bench categories. Held-out: rag, math_reasoning and translation, task types the table and K were not chosen on.
-- **Session A (profile) made two decisions.** The table came from a closed-loop sweep of K=1 and K=3 at 1 to 64 concurrent requests: K=3 at a level if its median TPOT was more than 5% below K=1's. K=3 won at 1 to 32 (TPOT ratios 0.82 to 0.88); at 64 the ratio was 0.97, so the rule picked K=1, and the boundary floor(√(32×64)) = 45 gave the table `[[1,45,3],[46,64,1]]`. The best static K was K=3 (mean TPOT ratio to no speculation 0.55, against 0.68 for K=1).
+- **Session A (profile) made two decisions.** The table came from a closed-loop sweep of K=1 and K=3 at 1, 2, 4, 8, 16, 32 and 64 concurrent requests: K=3 at a level if its median TPOT was more than 5% below K=1's. K=3 won at 1 to 32 (TPOT ratios 0.82 to 0.88); at 64 the ratio was 0.97, so the rule picked K=1, and the boundary floor(√(32×64)) = 45 gave the table `[[1,45,3],[46,64,1]]`. The best static K was K=3 (mean TPOT ratio to no speculation 0.55, against 0.68 for K=1).
 - **Session B (held-out) used both decisions unchanged.** It read them from the committed Session A evidence and checked them against their checksums before running.
-- **Traffic.** Open-loop Poisson arrivals at 20%, 50% and 85% of the no-speculation throughput measured at 64 concurrent requests (held-out: 1.3, 3.2 and 5.4 requests/s). Three seeds, a fresh server for every arm and seed, and the arm order rotated by seed.
+- **Traffic.** Open-loop Poisson arrivals at 20%, 50% and 85% of the no-speculation throughput, measured closed-loop at 64 concurrent requests (held-out: 1.3, 3.2 and 5.4 requests/s). Three seeds, a fresh server for every arm and seed, and the arm order rotated by seed.
 - **Verdict rule, fixed in advance.** Median TPOT is the main metric and median TTFT a guard. Dynamic SD HELPS if its TPOT is more than 5% better in all three seeds and its TTFT is no more than 5% worse in any. It HURTS if its TPOT, or its TTFT, is more than 5% worse in all three seeds. Otherwise: NO CLEAR DIFFERENCE. A run with failed requests is not judged; held-out results that straddle the line get two more seeds.
 
 ## 3. Results
 
 ![Median TPOT and TTFT by offered load for no speculation, static K=1, static K=3 and Dynamic SD, held-out workload](heldout_latency.png)
+
+*Figure 1. Held-out workload (Session B). Points are medians across three seeds; bars show the lowest and highest seed.*
 
 All 36 held-out runs completed 240 of 240 requests (8,640 in total, none failed), and no result needed extra seeds. Differences are Dynamic SD minus the reference, over the reference, for seeds 0, 1 and 2:
 
@@ -37,7 +39,7 @@ All 36 held-out runs completed 240 of 240 requests (8,640 in total, none failed)
 
 **The trade-off.** Against no speculation, tokens came almost twice as fast, but every seed's first token was more than 5% later, so the rule says HURTS. The label needs both numbers beside it. In absolute terms, at light load the first token took about 119 ms instead of 105 to 108 ms, and the whole response took about 2.5 s instead of 4.6 to 5.0 s. At heavy load, 98 to 100% of requests met TTFT ≤ 1 s and TPOT ≤ 50 ms with Dynamic SD, against 68 to 85% without speculation. These are descriptive and change no verdict. Whether 10 to 20 ms of extra first-token time matters depends on the application; that is why the guard was fixed before the runs rather than chosen after.
 
-**Which K Dynamic SD used.** In all nine Dynamic SD runs, the server's draft counters gave draft tokens equal to exactly 3 × drafts. With only K=1 and K=3 in the table, a single K=1 draft would break that equality, so every draft used K=3. The client never had more than 41 requests in flight, below the switch at 46. Dynamic SD and static K=3 also had the same acceptance (about 45% of draft tokens, 2.36 tokens per step), as expected if they did the same work.
+**Which K Dynamic SD used.** In all nine Dynamic SD runs, the server's draft counters gave draft tokens equal to exactly 3 × drafts. With only K=1 and K=3 in the table, a single K=1 draft would break that equality, so every draft used K=3. The client never had more than 41 requests in flight, below the switch at 46. Dynamic SD and static K=3 also had the same acceptance (about 45% of draft tokens, 2.36 tokens per step), consistent with both using K=3. That does not show the two have the same overhead.
 
 **Session A agrees.** On the profile workload (in-sample) the verdicts were the same at every load: TPOT −44.4 to −45.8%, TTFT +6.2 to +14.0%.
 
@@ -59,7 +61,7 @@ To test this without a GPU, I paired a stand-in uvicorn server with an `aiohttp`
 | busy | 75 s | 3,200 | 0 |
 | idle | 5 s | 2,500 | 0 |
 
-The failures needed a busy event loop, like a server streaming tokens. The fix changed one thing: every server starts with a 75 s keep-alive, longer than the client's 60 s. The client, model, workloads, traffic and rules stayed the same, and no retries were added. After the fix, both sessions ran 88 benchmark runs on 28 servers, 18,880 requests, with none failed.
+In the stand-in tests, failures appeared with a busy event loop, like a server streaming tokens, but not with an idle one. The fix changed one thing: every server starts with a 75 s keep-alive, longer than the client's 60 s. The client, model, workloads, traffic and rules stayed the same, and no retries were added. After the fix, both sessions ran 88 benchmark runs on 28 servers, 18,880 requests, with none failed.
 
 This is strong but not complete evidence. The source shows the mismatch and the stand-in shows that it can produce these errors, but on vLLM itself it is a before-and-after comparison on different pods and days, not a controlled test.
 
@@ -82,4 +84,5 @@ This is strong but not complete evidence. The source shows the mismatch and the 
 
 - Rules: [`docs/experiment-design.md`](experiment-design.md). Findings: [`FINDINGS.md`](../FINDINGS.md), F-006 (results) and F-007 (keep-alive).
 - Raw evidence with checksums: [`evidence/session-a/`](../evidence/session-a/) and [`evidence/session-b/`](../evidence/session-b/), each with a README. CI checks every evidence folder against its checksums on every push.
-- The chart: `python scripts/make_chart.py`, from the committed Session B evidence. To rerun a session on a GPU: the README, "Running a GPU session".
+- Keep-alive reproduction: [`tools/keepalive_repro/`](../tools/keepalive_repro/).
+- The chart: `python scripts/make_chart.py`, from the committed Session B evidence. To rerun a session on a GPU: [the README](../README.md), "Running a GPU session".
