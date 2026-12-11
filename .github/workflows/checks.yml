@@ -23,5 +23,10 @@ jobs:
         run: ruff check --select E9,F scripts tests
       - name: Tests
         run: python -m pytest -q tests
-      - name: Evidence checksums
-        run: cd evidence/session1 && sha256sum -c --quiet SHA256SUMS
+      - name: Evidence checksums (every folder in evidence/)
+        run: |
+          for d in evidence/*/; do
+            test -f "$d/SHA256SUMS" || { echo "missing SHA256SUMS in $d"; exit 1; }
+            (cd "$d" && sha256sum -c --quiet SHA256SUMS) || { echo "checksum failure in $d"; exit 1; }
+            echo "OK $d"
+          done

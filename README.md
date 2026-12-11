@@ -132,4 +132,4 @@ pip install -r requirements-dev.txt
 python -m pytest tests
 ```
 
-GitHub runs the same tests, plus shell and lint checks and the session 1 evidence checksums, on every push (`.github/workflows/checks.yml`). The later evidence folders are checked by hand with `shasum -a 256 -c SHA256SUMS` inside each folder.
+GitHub runs the same tests, plus shell and lint checks, on every push (`.github/workflows/checks.yml`). It also checks every evidence folder against its `SHA256SUMS`, and fails if a folder has no checksum list or any listed file is missing or changed. To check one folder by hand: `shasum -a 256 -c SHA256SUMS` inside it.
