@@ -317,3 +317,27 @@ def test_exit_status_is_1_only_for_new_failures(tmp_path, bugs, code):
     finally:
         srv.close()
     assert got == code
+
+
+# ------------------------------------------------------------ pin-wheel: our own hash when the index has none
+def test_pin_wheel_hashes_its_own_download_when_the_index_has_no_hash(tmp_path):
+    import hashlib
+    import json
+    index = f"https://wheels.vllm.ai/{COMMIT}/vllm/"
+    # the real index format, as served for b0632a4 on 14 Dec 2026: no #sha256 fragment
+    html = (f'<a href="../../{COMMIT}/vllm-0.35.0rc1.dev886%2Bgb0632a4c0-cp311-abi3-manylinux_2_28_x86_64.whl">'
+            'x</a><br/>')
+    payload = b"pretend wheel bytes"
+    line = install_check.pin_wheel(html, COMMIT, index, str(tmp_path), fetch=lambda url: payload)
+    sha = hashlib.sha256(payload).hexdigest()
+    assert line.endswith(f"--hash=sha256:{sha}") and "x86_64.whl" in line
+    record = json.load(open(tmp_path / "wheel_provenance.json"))
+    assert record["sha256"] == sha and "index publishes no hash" in record["source"]
+
+
+def test_pin_wheel_uses_the_published_hash_when_there_is_one(tmp_path):
+    index = f"https://wheels.vllm.ai/{COMMIT}/vllm/"
+    html = f'<a href="../../{COMMIT}/vllm-0.35.1.dev42%2Bgb0632a4c0-cp38-abi3-manylinux_2_28_x86_64.whl#sha256={HASH}">x</a>'
+    line = install_check.pin_wheel(html, COMMIT, index, str(tmp_path),
+                                   fetch=lambda url: (_ for _ in ()).throw(AssertionError("must not download")))
+    assert line.endswith(f"--hash=sha256:{HASH}")

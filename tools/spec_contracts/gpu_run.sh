@@ -136,7 +136,9 @@ WATCHDOG=$!
 if [ "$DRY_RUN" != 1 ]; then
   : "${VLLM_COMMIT:?set VLLM_COMMIT to the full 40-character commit}"
   say "Installing vLLM $VLLM_COMMIT."
-  step python "$HERE/install_check.py" find-wheel "$VLLM_COMMIT" > "$OUT/vllm-requirement.txt" || finish 3
+  # vLLM's nightly index publishes no hashes, so pin-wheel hashes our own download and
+  # records it in $OUT/wheel_provenance.json; uv then refuses any file that does not match.
+  step python "$HERE/install_check.py" pin-wheel "$VLLM_COMMIT" "$OUT" > "$OUT/vllm-requirement.txt" || finish 3
   step uv pip install -r "$OUT/vllm-requirement.txt" --torch-backend=auto > "$OUT/install.log" 2>&1 \
     || { tail -20 "$OUT/install.log"; finish 3; }
   step python "$HERE/install_check.py" verify "$VLLM_COMMIT" > "$OUT/install_check.txt" 2>&1
