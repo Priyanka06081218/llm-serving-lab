@@ -39,4 +39,4 @@ From this folder:
 
     sha256sum -c SHA256SUMS
 
-The archive `contracts_20261215T163647Z.tgz` is the file packed on the pod; its sha256 printed there was `9951669d20270004183a9d3663d4c95e36035d89da98f857d889e33fa231af71`, and the copy downloaded on 15 December matched it. The other files are that archive unpacked, plus `gpu_run.log`.
+Every line should say OK. The archive packed on the pod was `contracts_20261215T163647Z.tgz`, SHA-256 `9951669d20270004183a9d3663d4c95e36035d89da98f857d889e33fa231af71` (printed on the pod; the copy downloaded on 15 December matched it). It is not in the repo. The files here are that archive unpacked, byte for byte, plus `gpu_run.log`.
