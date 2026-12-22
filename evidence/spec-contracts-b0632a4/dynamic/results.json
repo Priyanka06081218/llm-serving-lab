@@ -1,0 +1,1006 @@
+{
+ "server": "dynamic",
+ "model": "Qwen/Qwen3-8B",
+ "synthetic": false,
+ "derived": {
+  "eos_ids": [
+   151645
+  ],
+  "stop_token": 11,
+  "stop_string": "first",
+  "short_len": 2,
+  "source": {
+   "stop_token": "baseline_bicycle position 15",
+   "stop_string": "baseline_bicycle character 74"
+  }
+ },
+ "results": [
+  {
+   "case_id": "baseline_bicycle",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "baseline_bicycle",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "87 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "baseline_animals",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "baseline_animals",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "61 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "baseline_short",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "baseline_short",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "1 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_7",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_7",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: stopped at exactly 7 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_7",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "7 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_7",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "3 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: stopped at exactly 23 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "23 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "8 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_64",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_64",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: stopped at exactly 64 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_64",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "64 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_64",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "35 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23_stream",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23_stream",
+   "contract": "stream_protocol",
+   "status": "PASSED",
+   "detail": "well-formed stream",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23_stream",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: stopped at exactly 23 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23_stream",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "23 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "max_tokens_23_stream",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "8 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token",
+   "contract": "stop_token_ids",
+   "status": "PASSED",
+   "detail": "choice 0: stopped on token 11 at position 15",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token",
+   "contract": "max_tokens",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 0: finished by 'stop' after 16 tokens, before the cap",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "16 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "5 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token_stream",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token_stream",
+   "contract": "stream_protocol",
+   "status": "PASSED",
+   "detail": "well-formed stream",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token_stream",
+   "contract": "stop_token_ids",
+   "status": "PASSED",
+   "detail": "choice 0: stopped on token 11 at position 15",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token_stream",
+   "contract": "max_tokens",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 0: finished by 'stop' after 16 tokens, before the cap",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token_stream",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "16 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_token_stream",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "5 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_cut",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_cut",
+   "contract": "stop_string",
+   "status": "FAILED",
+   "detail": "choice 0: per-request speculative-decoding metrics are missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "stop_string_cut",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "19 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_cut",
+   "contract": "spec_metrics",
+   "status": "FAILED",
+   "detail": "metrics.speculative_decoding is missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "stop_string_cut_stream",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_cut_stream",
+   "contract": "stream_protocol",
+   "status": "PASSED",
+   "detail": "well-formed stream",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_cut_stream",
+   "contract": "stop_string",
+   "status": "FAILED",
+   "detail": "choice 0: per-request speculative-decoding metrics are missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "stop_string_cut_stream",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "19 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_cut_stream",
+   "contract": "spec_metrics",
+   "status": "FAILED",
+   "detail": "metrics.speculative_decoding is missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "stop_string_keep",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_keep",
+   "contract": "stop_string",
+   "status": "FAILED",
+   "detail": "choice 0: per-request speculative-decoding metrics are missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "stop_string_keep",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "19 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_keep",
+   "contract": "spec_metrics",
+   "status": "FAILED",
+   "detail": "metrics.speculative_decoding is missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "stop_string_keep_stream",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_keep_stream",
+   "contract": "stream_protocol",
+   "status": "PASSED",
+   "detail": "well-formed stream",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_keep_stream",
+   "contract": "stop_string",
+   "status": "FAILED",
+   "detail": "choice 0: per-request speculative-decoding metrics are missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "stop_string_keep_stream",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "19 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "stop_string_keep_stream",
+   "contract": "spec_metrics",
+   "status": "FAILED",
+   "detail": "metrics.speculative_decoding is missing",
+   "known_issue": "70291"
+  },
+  {
+   "case_id": "min_tokens",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens",
+   "contract": "min_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: baseline stopped after 2 tokens; with min_tokens 10 it produced 11",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens",
+   "contract": "max_tokens",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 0: finished by 'stop' after 11 tokens, before the cap",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "11 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "9 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens_stream",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens_stream",
+   "contract": "stream_protocol",
+   "status": "PASSED",
+   "detail": "well-formed stream",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens_stream",
+   "contract": "min_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: baseline stopped after 2 tokens; with min_tokens 10 it produced 11",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens_stream",
+   "contract": "max_tokens",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 0: finished by 'stop' after 11 tokens, before the cap",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens_stream",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "11 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens_stream",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "9 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "min_tokens_invalid",
+   "contract": "invalid_request_rejected",
+   "status": "PASSED",
+   "detail": "HTTP 400 as expected",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "choices",
+   "status": "PASSED",
+   "detail": "3 choice(s)",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: stopped at exactly 40 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 1: stopped at exactly 40 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 2: stopped at exactly 40 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "stop_string",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 0: no stop string appeared",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "stop_string",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 1: no stop string appeared",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "stop_string",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 2: no stop string appeared",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "120 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "stream_protocol",
+   "status": "PASSED",
+   "detail": "well-formed stream",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "choices",
+   "status": "PASSED",
+   "detail": "3 choice(s)",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 0: stopped at exactly 40 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 1: stopped at exactly 40 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "max_tokens",
+   "status": "PASSED",
+   "detail": "choice 2: stopped at exactly 40 tokens",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "stop_string",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 0: no stop string appeared",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "stop_string",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 1: no stop string appeared",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "stop_string",
+   "status": "NOT_EXERCISED",
+   "detail": "choice 2: no stop string appeared",
+   "known_issue": null
+  },
+  {
+   "case_id": "n3_stream",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "120 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_0",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_0",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_0",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "79 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_1",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_1",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_1",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "79 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_2",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_2",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_light_2",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "79 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_0",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_0",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_0",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "119 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_1",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_1",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_1",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_2",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_2",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_2",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_3",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_3",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_3",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_4",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_4",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_4",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_5",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_5",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_5",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_6",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_6",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_6",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_7",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_7",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_7",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_8",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_8",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_8",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_9",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_9",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_9",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_10",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_10",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_10",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_11",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_11",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_11",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_12",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_12",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_12",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_13",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_13",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_13",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_14",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_14",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_14",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_15",
+   "contract": "http_ok",
+   "status": "PASSED",
+   "detail": "HTTP 200",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_15",
+   "contract": "usage",
+   "status": "PASSED",
+   "detail": "200 completion tokens, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_heavy_15",
+   "contract": "spec_metrics",
+   "status": "PASSED",
+   "detail": "117 steps, consistent",
+   "known_issue": null
+  },
+  {
+   "case_id": "k_tiers",
+   "contract": "k_tiers",
+   "status": "PASSED",
+   "detail": "both draft lengths used as the table predicts: mostly 3 at light load, mostly 1 at heavy load (not proof that every scheduling decision was right); light load: peak 1 running, 0% of samples at or above 9, drafts per step {3: 237}; heavy load: peak 16 running, 92% of samples at or above 9, drafts per step {3: 1, 1: 1873}",
+   "known_issue": null
+  }
+ ]
+}

@@ -348,3 +348,31 @@ The failures appeared only when the server's event loop was busy, as a vLLM serv
 **Upstream state.** vLLM 0.33.0 source. I have not checked whether newer vLLM has changed either default. That check comes before any upstream issue or PR.
 
 **Re-check.** After a vLLM upgrade, or if the benchmark client or server keep-alive settings change.
+
+## F-008: Spec-decode output contracts on vLLM main (commit b0632a4, one A40)
+
+**Question.** With EAGLE-3 speculation on, static or Dynamic SD, does current vLLM still follow its own response rules: `max_tokens`, stop tokens, stop strings, `min_tokens`, rejected invalid requests, `n>1`, the streaming format, token counts and per-request speculative-decoding metrics?
+
+**Setup.** The checker in `tools/spec_contracts/` (repo commit 4a8c772) on one A40, 15 Dec 2026. vLLM nightly wheel for commit `b0632a4c08b7dd2018e7256c350c5fc8691fa624` (`0.35.0rc1.dev886+gb0632a4c0`), hash-pinned because the index publishes none. `Qwen/Qwen3-8B` with `RedHatAI/Qwen3-8B-speculator.eagle3`, prefix caching off, token budget 2048, `--max-num-seqs 64`, server keep-alive 75 s. Three servers in turn: no speculation (control), static K=3, Dynamic SD with `[[1,8,3],[9,64,1]]`. The stop token and stop string were taken from the model's own control answers, so the cases do not depend on the model following an instruction. Evidence: `evidence/spec-contracts-b0632a4/`.
+
+**Result.** No new bug.
+
+| Server | Checks | Passed | Failed | Not exercised |
+|---|---|---|---|---|
+| no speculation | 68 | 58 | 0 | 10 |
+| static K=3 | 83 | 65 | 8 | 10 |
+| Dynamic SD | 141 | 123 | 8 | 10 |
+
+- The control passed everything, which shows the cases and the derived stop token and stop string are sound.
+- All 16 failures are the known issue #70291: per-request speculative-decoding metrics are missing when a stop string ends the answer. It happened for the stop string cut and kept, streamed and not, on both speculative servers. The answers themselves were correct and identical to the control's. #70291 reports the same thing with n-gram speculation on `/v1/completions`. This run adds EAGLE-3 on `/v1/chat/completions` on a newer main. It is not a new finding.
+- Not exercised: four `max_tokens` checks (those answers stopped before the cap, as intended) and six `stop_string` checks on the `n=3` cases (no stop string in the answers). These checks could not apply, so they are not counted as passes.
+- Dynamic SD drafted 3 tokens in all 237 steps at light load (peak 1 running) and 1 token in 1,873 of 1,874 steps at heavy load (peak 16 running, 92% of samples at or above 9). That matches the table. It does not prove every scheduling decision was right.
+
+**What this does not show.**
+- That these rules hold for other models, speculators, GPUs, commits or loads. One run of each case.
+- Anything about answer quality, latency or throughput.
+- That greedy output is the same with and without speculation. The stop cases matched token for token, but longer answers split later (token 35 at the earliest without `min_tokens`), and the `min_tokens` case split at token 4. I think this is floating-point drift between batch shapes, not a bug. Not tested.
+
+**Upstream state (22 Dec 2026).** #70291 is open. Its fix, PR #70292, is approved by a maintainer and its CI passes, but it is not merged.
+
+**Re-check.** After #70292 merges: the same checker on the merged commit should show the 16 failures gone. That run would confirm the fix for EAGLE-3 on chat completions. It is not needed for anything else.

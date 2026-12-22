@@ -1,0 +1,11 @@
+{
+ "version": "0.35.0rc1.dev886+gb0632a4c0",
+ "module_version": "0.35.0rc1.dev886+gb0632a4c0",
+ "direct_url": {
+  "url": "https://wheels.vllm.ai/b0632a4c08b7dd2018e7256c350c5fc8691fa624/vllm-0.35.0rc1.dev886%2Bgb0632a4c0-cp311-abi3-manylinux_2_28_x86_64.whl",
+  "archive_info": {}
+ },
+ "torch_cuda": "13.2",
+ "gpu_ok": true
+}
+OK: vLLM 0.35.0rc1.dev886+gb0632a4c0 from commit b0632a4c0, CUDA 13.2

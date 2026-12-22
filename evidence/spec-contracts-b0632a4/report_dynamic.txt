@@ -1,0 +1,26 @@
+derived from the baseline: stop token 11 (baseline_bicycle position 15), stop string 'first' (baseline_bicycle character 74), short answer length 2, EOS ids [151645]
+
+== dynamic: 141 results
+contract                    PASSED  FAILED  NOT_EXERCISED
+choices                          2       0              0
+http_ok                         36       0              0
+invalid_request_rejected         1       0              0
+k_tiers                          1       0              0
+max_tokens                      10       0              4
+min_tokens                       2       0              0
+spec_metrics                    30       4              0
+stop_string                      0       4              6
+stop_token_ids                   2       0              0
+stream_protocol                  6       0              0
+usage                           33       0              0
+
+New failures: 0
+Failures matching known upstream issues: 8
+  stop_string_cut / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_cut / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_cut_stream / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_cut_stream / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_keep / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_keep / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_keep_stream / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_keep_stream / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing

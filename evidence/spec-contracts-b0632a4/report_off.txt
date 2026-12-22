@@ -1,0 +1,16 @@
+derived from the baseline: stop token 11 (baseline_bicycle position 15), stop string 'first' (baseline_bicycle character 74), short answer length 2, EOS ids [151645]
+
+== off: 68 results
+contract                    PASSED  FAILED  NOT_EXERCISED
+choices                          2       0              0
+http_ok                         17       0              0
+invalid_request_rejected         1       0              0
+max_tokens                      10       0              4
+min_tokens                       2       0              0
+stop_string                      4       0              6
+stop_token_ids                   2       0              0
+stream_protocol                  6       0              0
+usage                           14       0              0
+
+New failures: 0
+Failures matching known upstream issues: 0

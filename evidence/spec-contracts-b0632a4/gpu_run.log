@@ -1,0 +1,89 @@
+nohup: ignoring input
+[0 min, about $0.00] Installing vLLM b0632a4c08b7dd2018e7256c350c5fc8691fa624.
+{
+ "version": "0.35.0rc1.dev886+gb0632a4c0",
+ "module_version": "0.35.0rc1.dev886+gb0632a4c0",
+ "direct_url": {
+  "url": "https://wheels.vllm.ai/b0632a4c08b7dd2018e7256c350c5fc8691fa624/vllm-0.35.0rc1.dev886%2Bgb0632a4c0-cp311-abi3-manylinux_2_28_x86_64.whl",
+  "archive_info": {}
+ },
+ "torch_cuda": "13.2",
+ "gpu_ok": true
+}
+OK: vLLM 0.35.0rc1.dev886+gb0632a4c0 from commit b0632a4c0, CUDA 13.2
+[0 min, about $0.00] Starting server 'off' (try 1).
+[3 min, about $0.04] Server 'off' is up.
+derived from the baseline: stop token 11 (baseline_bicycle position 15), stop string 'first' (baseline_bicycle character 74), short answer length 2, EOS ids [151645]
+
+== off: 68 results
+contract                    PASSED  FAILED  NOT_EXERCISED
+choices                          2       0              0
+http_ok                         17       0              0
+invalid_request_rejected         1       0              0
+max_tokens                      10       0              4
+min_tokens                       2       0              0
+stop_string                      4       0              6
+stop_token_ids                   2       0              0
+stream_protocol                  6       0              0
+usage                           14       0              0
+
+New failures: 0
+Failures matching known upstream issues: 0
+[4 min, about $0.04] Starting server 'k3' (try 1).
+[6 min, about $0.06] Server 'k3' is up.
+derived from the baseline: stop token 11 (baseline_bicycle position 15), stop string 'first' (baseline_bicycle character 74), short answer length 2, EOS ids [151645]
+
+== k3: 83 results
+contract                    PASSED  FAILED  NOT_EXERCISED
+choices                          2       0              0
+http_ok                         17       0              0
+invalid_request_rejected         1       0              0
+max_tokens                      10       0              4
+min_tokens                       2       0              0
+spec_metrics                    11       4              0
+stop_string                      0       4              6
+stop_token_ids                   2       0              0
+stream_protocol                  6       0              0
+usage                           14       0              0
+
+New failures: 0
+Failures matching known upstream issues: 8
+  stop_string_cut / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_cut / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_cut_stream / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_cut_stream / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_keep / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_keep / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_keep_stream / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_keep_stream / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+[6 min, about $0.06] Starting server 'dynamic' (try 1).
+[8 min, about $0.08] Server 'dynamic' is up.
+derived from the baseline: stop token 11 (baseline_bicycle position 15), stop string 'first' (baseline_bicycle character 74), short answer length 2, EOS ids [151645]
+
+== dynamic: 141 results
+contract                    PASSED  FAILED  NOT_EXERCISED
+choices                          2       0              0
+http_ok                         36       0              0
+invalid_request_rejected         1       0              0
+k_tiers                          1       0              0
+max_tokens                      10       0              4
+min_tokens                       2       0              0
+spec_metrics                    30       4              0
+stop_string                      0       4              6
+stop_token_ids                   2       0              0
+stream_protocol                  6       0              0
+usage                           33       0              0
+
+New failures: 0
+Failures matching known upstream issues: 8
+  stop_string_cut / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_cut / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_cut_stream / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_cut_stream / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_keep / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_keep / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+  stop_string_keep_stream / stop_string: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): choice 0: per-request speculative-decoding metrics are missing
+  stop_string_keep_stream / spec_metrics: #70291 (per-request speculative-decoding metrics are missing when a stop string ends generation (fix proposed in PR #70292)): metrics.speculative_decoding is missing
+Terminated
+9951669d20270004183a9d3663d4c95e36035d89da98f857d889e33fa231af71  contracts_20261215T163647Z.tgz
+[8 min, about $0.09] Packed /workspace/contracts_20261215T163647Z.tgz. Download it, check the sha256 on your computer, then TERMINATE the pod.
