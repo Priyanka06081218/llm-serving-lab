@@ -1,0 +1,20 @@
+PASS  1 one token per event              completions ttft=0.202 lat=0.657 itl_n=9 tok=10 tpot=0.0505
+PASS  1 one token per event              chat        ttft=0.202 lat=0.656 itl_n=9 tok=10 tpot=0.0505
+PASS  2 three tokens per event           completions ttft=0.202 lat=0.353 itl_n=3 tok=12 tpot=0.0138
+PASS  2 three tokens per event           chat        ttft=0.202 lat=0.353 itl_n=3 tok=12 tpot=0.0138
+PASS  3 non-token events                 completions ttft=0.202 lat=0.404 itl_n=4 tok=5 tpot=0.0505
+PASS  3 non-token events                 chat        ttft=0.202 lat=0.405 itl_n=4 tok=5 tpot=0.0506
+FAIL  4a SSE: data: without space        completions ttft=0.0 lat=0.0 itl_n=0 tok=0 tpot=None  <- request marked FAILED
+      error: ...JSONDecodeError: Expecting value: line 1 column 1 (char 0) | 
+FAIL  4a SSE: data: without space        chat        ttft=0.0 lat=0.0 itl_n=0 tok=0 tpot=None  <- request marked FAILED
+      error: ...JSONDecodeError: Expecting value: line 1 column 1 (char 0) | 
+FAIL  4b SSE: CRLF line endings          completions ttft=0.202 lat=0.657 itl_n=9 tok=0 tpot=None  <- output_tokens 0 vs expected 10
+FAIL  4b SSE: CRLF line endings          chat        ttft=0.202 lat=0.656 itl_n=9 tok=0 tpot=None  <- output_tokens 0 vs expected 10
+FAIL  4c SSE: id line before data        completions ttft=0.0 lat=0.0 itl_n=0 tok=0 tpot=None  <- request marked FAILED
+      error: ...JSONDecodeError: Expecting value: line 1 column 1 (char 0) | 
+FAIL  4c SSE: id line before data        chat        ttft=0.0 lat=0.0 itl_n=0 tok=0 tpot=None  <- request marked FAILED
+      error: ...JSONDecodeError: Expecting value: line 1 column 1 (char 0) | 
+FAIL  4d SSE: event line before data     completions ttft=0.0 lat=0.0 itl_n=0 tok=0 tpot=None  <- request marked FAILED
+      error: ...JSONDecodeError: Expecting value: line 1 column 1 (char 0) | 
+FAIL  4d SSE: event line before data     chat        ttft=0.0 lat=0.0 itl_n=0 tok=0 tpot=None  <- request marked FAILED
+      error: ...JSONDecodeError: Expecting value: line 1 column 1 (char 0) | 

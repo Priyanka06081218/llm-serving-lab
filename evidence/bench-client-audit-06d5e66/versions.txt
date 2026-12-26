@@ -1,0 +1,8 @@
+aiohttp==3.14.5
+fastapi==0.168.4
+regex==2026.12.19
+sse-starlette==4.0.1
+starlette==1.11.2
+tqdm==4.70.2
+uvicorn==0.58.0
+Python 3.13.18

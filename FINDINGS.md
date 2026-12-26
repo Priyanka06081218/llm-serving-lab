@@ -376,3 +376,30 @@ The failures appeared only when the server's event loop was busy, as a vLLM serv
 **Upstream state (22 Dec 2026).** #70291 is open. Its fix, PR #70292, is approved by a maintainer and its CI passes, but it is not merged.
 
 **Re-check.** After #70292 merges: the same checker on the merged commit should show the 16 failures gone. That run would confirm the fix for EAGLE-3 on chat completions. It is not needed for anything else.
+
+## F-009: Benchmark metric arithmetic passes; SSE framing exposes known stream-integrity defects (vLLM main 06d5e66, CPU)
+
+**Question.** Does `vllm bench serve` report correct TTFT, ITL, TPOT, latency and token counts when we know the true values?
+
+**Setup.** `tools/bench_client_audit/` loads `vllm/benchmarks/lib/endpoint_request_func.py` from vLLM main `06d5e66d4671a8bfe95ee7728cfe5bfd85f90a12`, unchanged, and points its completions and chat request functions at a fake server with scripted timing (first token at 200 ms, then 50 ms gaps). CPU only, one request at a time. Expected values were written down before the runs, from vLLM's documented definitions. Evidence: `evidence/bench-client-audit-06d5e66/`.
+
+**Result.**
+- **Metric arithmetic: correct.** With one or three tokens per event, and with role chunks, `: ping` comments and usage-only events mixed in, every value was within about 7 ms of the script, and every count matched, on both endpoints.
+- **SSE framing that the standard allows: not handled.** `data:` without the space, or an `id:` or `event:` line before `data:`, made the request fail.
+- **CRLF framing gave wrong numbers silently.** With a real `sse-starlette` server (its default framing is `\r\n`), the request was reported as successful but parsing stopped the first time two events shared one network read: 2 or 3 of 10 tokens, an output-token count of 0, and a latency of 0.25 to 0.31 s instead of about 0.50 s, over three trials. `vllm bench serve` would then count the tokens by re-tokenizing the truncated text, so the server would look faster than it is. Xinference streams its OpenAI-compatible completions and chat endpoints through `sse-starlette` with the default framing.
+
+**Not a new upstream finding.** All of this is already covered by open PRs:
+- #61534 (CRLF framing in the same handler). By reading its diff, it converts `\r\n` and `\r` to `\n` before splitting, which would fix the CRLF case.
+- #64143 (`data:` without the space, `id:`/`event:` lines).
+- #64703 (a stream that ends without `[DONE]` counts as failed). By reading, that would turn the silent wrong result into a reported failure.
+
+I did not run these PR branches: an automatic safety check blocked running code from unmerged branches, so the PR conclusions above are code reading only.
+
+**What this does not show.**
+- Anything about the `openai-responses`, audio or pooling request functions, or about many concurrent requests.
+- That `calculate_metrics` in `serve.py` is correct beyond reading its code.
+- How often real servers send CRLF. One widely used server does; others (llama-cpp-python, vLLM itself) send `\n`.
+
+**Upstream state (26 Dec 2026).** #61534, #64143 and #64703 are open. Main moved to `0e94d32` on 25 Dec; in this file the only change is how `prompt_tokens` is checked, which does not touch SSE parsing.
+
+**Re-check.** When any of those PRs merges: run `tools/bench_client_audit/` against the merged main. The CRLF case should then pass (#61534) or fail loudly (#64703 alone).

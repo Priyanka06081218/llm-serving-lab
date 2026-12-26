@@ -1,0 +1,2 @@
+standard  success=True text='t0 t1 t2 t3 t4 t5 t6 t7 t8 t9' itl_events=9 output_tokens=10 latency=0.505
+crlf      success=True text='t0 t1' itl_events=1 output_tokens=0 latency=0.252

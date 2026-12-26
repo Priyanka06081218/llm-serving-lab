@@ -1,0 +1,4 @@
+wire format of the first event: b'data: {"choices": [{"index": 0, "delta": {"content": "t0"}}]'
+trial 0: success=True text='t0 t1' token_events=2 output_tokens=0 latency=0.254s (true: 10 tokens, ~0.50 s)
+trial 1: success=True text='t0 t1 t2' token_events=3 output_tokens=0 latency=0.306s (true: 10 tokens, ~0.50 s)
+trial 2: success=True text='t0 t1' token_events=2 output_tokens=0 latency=0.254s (true: 10 tokens, ~0.50 s)
